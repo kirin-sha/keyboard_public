@@ -19,6 +19,7 @@ BareBandLP BLUES の紹介ページ、ビルドガイド、ツールのページ
 | ファイル | 内容 |
 | --- | --- |
 | [`guide.md`](guide.md) | ビルドガイドの本文（Markdown） |
+| [`guide.md.txt`](guide.md.txt) | guide.md と同じ内容の複製。GitHub Pages で guide.md が HTML に変換されるため、ビルドガイドのページはこちらを読み込みます |
 | [`parts.csv`](parts.csv) | パーツの入手先の一覧 |
 | `attachment/` | ビルドガイドの画像類 |
 | `fonts/` | 印刷用 PDF の書き出しに使うフォント（BIZ UDP ゴシック、OFL） |

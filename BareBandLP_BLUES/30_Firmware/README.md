@@ -1,15 +1,16 @@
 # 30_Firmware（ファームウェア）
 
 BareBandLP BLUES のファームウェアです。マイコンごとに 4 つのフォルダに分かれています（無線 2 系統、有線 2 系統）。
+書き込む前に、まず自分のマイコンのフォルダを選んでください。
 
 ## 中身
 
 | 使うマイコン | フォルダ | 書き込むファイル | キーマップの変更 |
 | --- | --- | --- | --- |
-| BMP BOOST（無線）・QMK 版 | [`BMP`](BMP) | `Kirin-sha_BareBandLP_single_config.bin`（config.bin） | Vial |
-| BMP BOOST（無線）・ZMK 版 | [`ZMK`](ZMK) | `barebandlp_bmp_boost_zmk.uf2`（アルカリ電池）／`barebandlp_bmp_boost_zmk_eneloop.uf2`（エネループ） | ZMK Studio |
-| Pro Micro（ATmega32U4）（有線） | [`Pro micro`](Pro%20micro) | `barebandlp_promicro_vial.hex` | Vial |
-| RP2040 の Pro Micro 互換ボード（有線） | [`RP2040`](RP2040) | `barebandlp_rp2040_vial.uf2` | Vial |
+| BMP BOOST（無線）・QMK 版 | [`BMP`](https://github.com/kirin-sha/keyboard_public/tree/main/BareBandLP_BLUES/30_Firmware/BMP) | `Kirin-sha_BareBandLP_single_config.bin`（config.bin） | Vial |
+| BMP BOOST（無線）・ZMK 版 | [`ZMK`](https://github.com/kirin-sha/keyboard_public/tree/main/BareBandLP_BLUES/30_Firmware/ZMK) | `barebandlp_bmp_boost_zmk.uf2`（アルカリ電池）／`barebandlp_bmp_boost_zmk_eneloop.uf2`（エネループ） | ZMK Studio |
+| Pro Micro（ATmega32U4）（有線） | [`Pro micro`](https://github.com/kirin-sha/keyboard_public/tree/main/BareBandLP_BLUES/30_Firmware/Pro%20micro) | `barebandlp_promicro_vial.hex` | Vial |
+| RP2040 の Pro Micro 互換ボード（有線） | [`RP2040`](https://github.com/kirin-sha/keyboard_public/tree/main/BareBandLP_BLUES/30_Firmware/RP2040) | `barebandlp_rp2040_vial.uf2` | Vial |
 
 `LICENSES/` には、ライセンス本文が入っています。
 

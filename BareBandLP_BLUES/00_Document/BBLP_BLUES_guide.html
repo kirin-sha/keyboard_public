@@ -702,8 +702,11 @@ try{ var t = localStorage.getItem('bblp-guide-theme'); if(t === 'light' || t ===
   });
 
   if(!window.markdownit){ showPicker('Markdown の変換ライブラリを読み込めませんでした。ネットにつながっているか確認してください。'); return; }
-  fetch(SOURCE, {cache:'no-cache'})
-    .then(function(res){ if(!res.ok) throw new Error(res.status); return res.text(); })
+  // GitHub Pages（Jekyll）は .md を .html に変換して guide.md を 404 にするので、変換されない guide.md.txt（同じ内容の公開用コピー）に切り替える
+  function load(url){
+    return fetch(url, {cache:'no-cache'}).then(function(res){ if(!res.ok) throw new Error(res.status); return res.text(); });
+  }
+  load(SOURCE).catch(function(){ return load(SOURCE+'.txt'); })
     .then(render)
     .catch(function(){ showPicker('guide.md を読み込めませんでした。'); });
 })();
