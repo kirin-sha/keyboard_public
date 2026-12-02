@@ -9,11 +9,13 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&display=swap">
 <style>
-/* キリン舎 自作キーボードの索引。機体のデザインには寄せず、中立の文書として作る。
+/* キリン舎 自作キーボードの索引。方眼の地は BareBandLP BLUES の各ページと共通。機体のデザイン（黄色・ラバーバンド）には寄せない。
    機体が増えたら、<section class="kb"> を 1 つ複製して増やす */
 :root{
   color-scheme:light;
-  --bg:#fbfbfa;
+  --bg:#efefef;
+  --grid:#e3e3e3;
+  --paper:#f8f8f7;
   --ink:#1c1d20;
   --ink-2:#5b5d63;
   --rule:#deded9;
@@ -23,29 +25,36 @@
 @media (prefers-color-scheme:dark){
   :root:not([data-theme="light"]){
     color-scheme:dark;
-    --bg:#16171a;--ink:#e8e8e6;--ink-2:#a3a5ab;--rule:#34363b;--link:#8fb0ff;
+    --bg:#17181a;--grid:#1f2023;--paper:#202225;--ink:#e8e8e6;--ink-2:#a3a5ab;--rule:#3a3c41;--link:#8fb0ff;
   }
 }
 :root[data-theme="dark"]{
   color-scheme:dark;
-  --bg:#16171a;--ink:#e8e8e6;--ink-2:#a3a5ab;--rule:#34363b;--link:#8fb0ff;
+  --bg:#17181a;--grid:#1f2023;--paper:#202225;--ink:#e8e8e6;--ink-2:#a3a5ab;--rule:#3a3c41;--link:#8fb0ff;
 }
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--jp);font-size:16px;line-height:1.85;-webkit-font-smoothing:antialiased}
+body{margin:0;background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px;color:var(--ink);font-family:var(--jp);font-size:16px;line-height:1.85;-webkit-font-smoothing:antialiased}
 a{color:var(--link);text-underline-offset:.22em;text-decoration-thickness:1px}
 a:focus-visible{outline:3px solid var(--link);outline-offset:3px;border-radius:3px}
 code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.9em}
 .wrap{max-width:42rem;margin:0 auto;
   padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-header.wrap{padding-block:clamp(40px,9vw,88px) clamp(20px,4vw,32px)}
+header.wrap{position:relative;padding-block:clamp(40px,9vw,80px) clamp(20px,4vw,32px)}
+/* 明るさの切り替え：押すと切り替わる先を出す（今がダークなら「ライト」） */
+.theme{position:absolute;top:clamp(12px,2.4vw,20px);right:max(16px,env(safe-area-inset-right,0px));display:inline-flex;align-items:center;gap:.4em;min-height:36px;padding:.2rem .9rem;border-radius:999px;border:1px solid var(--rule);font:inherit;font-size:.85rem;font-weight:700;cursor:pointer}
+.theme[data-to="light"]{background:#fbfbfa;color:#1c1d20}
+.theme[data-to="dark"]{background:#1c1d20;color:#f2f2f0}
+.theme:focus-visible{outline:3px solid var(--link);outline-offset:3px}
+.panel{max-width:42rem;margin:0 auto;background:var(--paper);border-radius:12px;box-shadow:0 1px 2px rgba(0,0,0,.08),0 12px 30px -20px rgba(0,0,0,.35);padding:0 clamp(18px,4vw,32px) clamp(4px,1vw,8px)}
+.panel-gap{padding-inline:max(16px,env(safe-area-inset-left,0px));padding-bottom:clamp(32px,6vw,64px)}
 .brand{margin:0 0 .4rem;font-size:.85rem;color:var(--ink-2);letter-spacing:.06em}
 h1{margin:0;font-size:clamp(1.5rem,4.6vw,2rem);line-height:1.4;font-weight:700;text-wrap:balance}
 h1 span{display:inline-block}
 .lede{margin:1rem 0 0;color:var(--ink-2)}
 
 /* 索引 */
-main.wrap{padding-bottom:clamp(24px,5vw,48px)}
+.kb:first-child{border-top:0}
 .kb{padding-block:1.4rem;border-top:1px solid var(--rule)}
 .kb h2{margin:0 0 .4rem;font-size:1.1rem;line-height:1.5;font-weight:700}
 .tree,.tree ul{list-style:none;margin:0;padding:0}
@@ -54,7 +63,6 @@ main.wrap{padding-bottom:clamp(24px,5vw,48px)}
 .tree .folder{color:var(--ink-2)}
 
 /* ライセンスなど */
-.info{padding-bottom:clamp(40px,7vw,72px)}
 .info section{padding-block:1.4rem;border-top:1px solid var(--rule)}
 .info h2{margin:0 0 .6rem;font-size:1.05rem;line-height:1.5}
 .info h3{margin:1.2rem 0 .4rem;font-size:.95rem}
@@ -66,12 +74,14 @@ main.wrap{padding-bottom:clamp(24px,5vw,48px)}
 </head>
 <body>
 <header class="wrap">
+  <button class="theme" id="theme" type="button" data-to="dark">🌙 ダーク</button>
   <p class="brand">キリン舎 / Kirin-sha</p>
   <h1><span>キリン舎が設計したキーボード、</span><span>データ公開中のキーボード</span></h1>
   <p class="lede">PCB・ケース・ファームウェア・ライブラリなどの設計データ、ライセンスの全文、ファイルの一覧は、<a href="https://github.com/kirin-sha/keyboard_public">GitHub のリポジトリ</a>で見てください。</p>
 </header>
 
-<main class="wrap">
+<div class="panel-gap"><div class="panel">
+<main>
   <!-- キーボードが増えたら、下の section を複製して同じ書き方で増やす。機体名・「ツール」はリンクなし、HTML のページだけリンクにする -->
   <section class="kb">
     <h2>BareBandLP_BLUES</h2>
@@ -89,7 +99,7 @@ main.wrap{padding-bottom:clamp(24px,5vw,48px)}
   </section>
 </main>
 
-<div class="wrap info">
+<div class="info">
   <section id="license">
     <h2>ライセンス</h2>
     <ul>
@@ -129,5 +139,16 @@ main.wrap{padding-bottom:clamp(24px,5vw,48px)}
     <p>作ったり、改造したり、販売したりしたときは、ぜひ教えてください。とても喜びます。質問があれば、上の連絡先へどうぞ。</p>
   </section>
 </div>
+</div></div>
+<script>
+(function(){
+  var root=document.documentElement,btn=document.getElementById("theme");
+  var mq=window.matchMedia("(prefers-color-scheme: dark)");
+  function current(){var t=root.getAttribute("data-theme");return t||(mq.matches?"dark":"light")}
+  function paint(){var to=current()==="dark"?"light":"dark";btn.setAttribute("data-to",to);btn.textContent=to==="light"?"☀ ライト":"🌙 ダーク"}
+  btn.addEventListener("click",function(){root.setAttribute("data-theme",current()==="dark"?"light":"dark");paint()});
+  paint();
+})();
+</script>
 </body>
 </html>
