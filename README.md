@@ -4,9 +4,15 @@
 
 ## 中身
 
-| フォルダ | 内容 |
-| --- | --- |
-| [`BareBandLP_BLUES/`](https://kirin-sha.github.io/keyboard_public/BareBandLP_BLUES/) | 自作キーボード「BareBandLP BLUES」の設計データ一式。PCB、プレート、ケース、ファームウェア、ビルドガイドなど |
+- `BareBandLP_BLUES/`（自作キーボード「BareBandLP BLUES」）
+  - `00_Document/`
+    - [紹介ページ](https://kirin-sha.github.io/keyboard_public/BareBandLP_BLUES/00_Document/BBLP_BLUES_index.html)
+    - [ビルドガイド](https://kirin-sha.github.io/keyboard_public/BareBandLP_BLUES/00_Document/BBLP_BLUES_guide.html)
+    - [Configurator](https://kirin-sha.github.io/keyboard_public/BareBandLP_BLUES/00_Document/BBLP_BLUES_configurator.html)
+    - [トレイ配置](https://kirin-sha.github.io/keyboard_public/BareBandLP_BLUES/00_Document/BBLP_BLUES_tray.html)
+    - [プレートビルダー](https://kirin-sha.github.io/keyboard_public/BareBandLP_BLUES/00_Document/BBLP_BLUES_PlateBuilder.html)
+
+PCB・ケース・ファームウェア・ライブラリなどの設計データ、ライセンスの全文、ファイルの一覧は、[GitHub のリポジトリ](https://github.com/kirin-sha/keyboard_public)で見てください。
 
 ## ライセンス
 
