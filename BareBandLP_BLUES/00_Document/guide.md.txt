@@ -327,7 +327,7 @@ BareBandLP BLUES はケース、マイコン、エンコーダなどを組み合
 | ハネナイトテープ（厚さ 1mm・幅 10mm） | 適量 |  |  | ○ | ○ | Lo-Fi で表面の四隅に貼る |
 
 - ケースはご自身で [JLCCNC](https://jlccnc.com/) などに発注できます。記事にまとめる予定です ==作成中==。PCB に接触する 2mm 厚の SW プレートは、絶縁性の高い塗装を推奨します。
-- オリジナル PCB を設計したなどで SW プレート／デコレーションプレートの穴の形を変えたい場合は、設計者向けの [BareBandLP プレートビルダー](BBLP_BLUES_PlateBuilder.html) で、STEP の穴を加工できます。
+- オリジナル PCB を設計したなどで SW プレート／デコレーションプレートの穴の形を変えたい場合は、設計者向けの [プレートビルダー](BBLP_BLUES_PlateBuilder.html) で、STEP の穴を加工できます。
 	- ビルダーの使用で生じた問題について、責任を負いかねます。
 
 ### キースイッチ
@@ -983,19 +983,19 @@ Vial 対応のファームウェアは、Vial（[[#Vial|使えるツール]]）�
 
 > [!photo] フタに載せた使用イメージ
 > ![無印良品のフタに載せた使用イメージ](attachment/tray_persp.jpg)
-> 画像：BareBandLP 配置シミュレータ
+> 画像：配置シミュレータ
 
 > [!photo] フタの上の配置と寸法
 > ![フタの上の配置](attachment/tray_top.jpg)
-> 画像：BareBandLP 配置シミュレータ
+> 画像：配置シミュレータ
 
 [重なる竹材長方形ボックス フタ（Amazon）](https://www.amazon.co.jp/dp/B0BLN55W1K?th=1&linkCode=ll2&tag=kirinsha05-22) にリストレストと一緒に載せ、トレイ（フタ）ごと傾斜をつけて使用することを想定しています。
 
-[BareBandLP 配置シミュレータ](BBLP_BLUES_tray.html) で、フタの内寸を入れて、キーボードとリストレストなどの置き方を確かめられます。リストレストは STEP ファイルを読み込むか、四角形・円柱で寸法を入れて置けます。
+[配置シミュレータ](BBLP_BLUES_tray.html) で、フタの内寸を入れて、キーボードとリストレストなどの置き方を確かめられます。リストレストは STEP ファイルを読み込むか、四角形・円柱で寸法を入れて置けます。
 
 > [!photo] 配置シミュレータの画面
-> ![BareBandLP 配置シミュレータの画面](attachment/tray_screen.png)
-> 画像：BareBandLP 配置シミュレータ
+> ![配置シミュレータの画面](attachment/tray_screen.png)
+> 画像：配置シミュレータ
 
 ## リストレストの選び方
 
