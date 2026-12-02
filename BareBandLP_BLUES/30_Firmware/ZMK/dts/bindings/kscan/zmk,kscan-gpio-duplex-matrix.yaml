@@ -1,0 +1,46 @@
+# Copyright (c) 2026 Kirin-sha
+# SPDX-License-Identifier: MIT
+
+description: |
+  GPIO duplex (Japanese duplex) keyboard matrix.
+  First half (rows 0..R-1): ROW driven low, COL read (col2row diodes).
+  Second half (rows R..2R-1): COL driven low, ROW read (row2col diodes).
+  Use (GPIO_ACTIVE_LOW | GPIO_PULL_UP) for every pin.
+
+compatible: "zmk,kscan-gpio-duplex-matrix"
+
+include: kscan.yaml
+
+properties:
+  row-gpios:
+    type: phandle-array
+    required: true
+  col-gpios:
+    type: phandle-array
+    required: true
+  debounce-press-ms:
+    type: int
+    default: 5
+  debounce-release-ms:
+    type: int
+    default: 5
+  debounce-scan-period-ms:
+    type: int
+    default: 1
+    description: Time between reads in milliseconds while any key is pressed.
+  poll-period-ms:
+    type: int
+    default: 10
+    description: Time between reads in milliseconds right after all keys are released.
+  idle-after-ms:
+    type: int
+    default: 200
+    description: After this many milliseconds without any key pressed, switch to idle-poll-period-ms.
+  idle-poll-period-ms:
+    type: int
+    default: 50
+    description: Time between reads in milliseconds while idle.
+  settle-time-us:
+    type: int
+    default: 1
+    description: Wait after driving an output low before reading inputs.

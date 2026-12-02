@@ -1,0 +1,74 @@
+{
+    "config": {
+        "version": 2,
+        "device_info": {
+            "vid": "0xFEED",
+            "pid": "0x00E4",
+            "name": "BareBandLP",
+            "manufacture": "Kirin-sha"
+        },
+        "matrix": {
+            "rows": 12,
+            "cols": 8,
+            "layer": 8,
+            "device_rows": 6,
+            "device_cols": 8,
+            "debounce": 1,
+            "is_left_hand": 1,
+            "diode_direction": 4,
+            "row_pins": [
+                9,
+                13,
+                12,
+                11,
+                10,
+                8
+            ],
+            "col_pins": [
+                15,
+                17,
+                18,
+                19,
+                1,
+                2,
+                20,
+                16
+            ]
+        },
+        "mode": "SINGLE",
+        "startup": 1,
+        "peripheral": {
+            "max_interval": 30,
+            "min_interval": 30,
+            "slave_latency": 16
+        },
+        "central": {
+            "max_interval": 30,
+            "min_interval": 30,
+            "slave_latency": 0
+        },
+        "led": {
+            "pin": 7,
+            "num": 4
+        },
+        "encoder": {
+            "pin_a": [
+                5
+            ],
+            "pin_b": [
+                6
+            ],
+            "resolution": []
+        },
+        "reserved": [
+            0,
+            14,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+        ]
+    }
+}

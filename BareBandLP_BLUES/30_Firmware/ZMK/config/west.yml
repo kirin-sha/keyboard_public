@@ -1,0 +1,24 @@
+manifest:
+  remotes:
+    - name: zmkfirmware
+      url-base: https://github.com/zmkfirmware
+    - name: sekigon-gonnoc
+      url-base: https://github.com/sekigon-gonnoc
+    - name: alektor-diy
+      url-base: https://github.com/alektor-diy
+  projects:
+    - name: zmk
+      remote: zmkfirmware
+      revision: main
+      import: app/west.yml
+    # BMP BOOST のボード定義（電池残量管理モジュールも一緒に取り込まれる）
+    - name: zmk-component-bmp-boost
+      remote: sekigon-gonnoc
+      revision: master
+      import: west.yml
+    # ZMK Dynamic Keymapper（ブラウザーからキーマップ・コンボ・マクロを編集する）
+    - name: zmk-dynamic-keymapper
+      remote: alektor-diy
+      revision: main
+  self:
+    path: config

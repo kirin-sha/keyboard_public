@@ -1,0 +1,770 @@
+{
+    "manufacturer": "Kirin-sha",
+    "keyboard_name": "BareBandLP",
+    "maintainer": "Kirin-sha",
+    "development_board": "promicro",
+    "url": "",
+    "usb": {
+        "device_version": "1.0.0",
+        "pid": "0x07B3",
+        "vid": "0xFEED"
+    },
+    "build": {
+        "lto": true
+    },
+    "features": {
+        "bootmagic": true,
+        "extrakey": true,
+        "mousekey": true,
+        "nkro": false,
+        "rgblight": true,
+        "encoder": true
+    },
+    "matrix_pins": {
+        "custom_lite": true
+    },
+    "matrix_size": {
+        "rows": 12,
+        "cols": 8
+    },
+    "ws2812": {
+        "pin": "D4",
+        "driver": "bitbang"
+    },
+    "rgblight": {
+        "led_count": 4,
+        "sleep": true,
+        "animations": {
+            "breathing": true,
+            "rainbow_swirl": true
+        }
+    },
+    "encoder": {
+        "rotary": [
+            {
+                "pin_a": "D1",
+                "pin_b": "D0"
+            }
+        ]
+    },
+    "indicators": {
+        "caps_lock": "B2"
+    },
+    "dynamic_keymap": {
+        "layer_count": 3
+    },
+    "vial": {
+        "keyboard_uid": "0x0072C513ED5E27FB"
+    },
+    "layouts": {
+        "LAYOUT": {
+            "layout": [
+                {
+                    "label": "SW16",
+                    "matrix": [
+                        0,
+                        3
+                    ],
+                    "x": 6,
+                    "y": 0
+                },
+                {
+                    "label": "SW22",
+                    "matrix": [
+                        0,
+                        4
+                    ],
+                    "x": 7,
+                    "y": 0
+                },
+                {
+                    "label": "SW28",
+                    "matrix": [
+                        0,
+                        5
+                    ],
+                    "x": 8,
+                    "y": 0
+                },
+                {
+                    "label": "SW38",
+                    "matrix": [
+                        6,
+                        0
+                    ],
+                    "x": 10,
+                    "y": 0
+                },
+                {
+                    "label": "SW44",
+                    "matrix": [
+                        6,
+                        1
+                    ],
+                    "x": 11,
+                    "y": 0
+                },
+                {
+                    "label": "SW50",
+                    "matrix": [
+                        6,
+                        2
+                    ],
+                    "x": 12,
+                    "y": 0
+                },
+                {
+                    "label": "SW1",
+                    "matrix": [
+                        0,
+                        0
+                    ],
+                    "x": 0,
+                    "y": 1.25
+                },
+                {
+                    "label": "SW2",
+                    "matrix": [
+                        1,
+                        0
+                    ],
+                    "x": 2,
+                    "y": 1.25
+                },
+                {
+                    "label": "SW64",
+                    "matrix": [
+                        7,
+                        5
+                    ],
+                    "x": 16,
+                    "y": 1.25
+                },
+                {
+                    "label": "SW68",
+                    "matrix": [
+                        7,
+                        6
+                    ],
+                    "x": 17,
+                    "y": 1.25
+                },
+                {
+                    "label": "SW72",
+                    "matrix": [
+                        11,
+                        6
+                    ],
+                    "x": 18,
+                    "y": 1.25
+                },
+                {
+                    "label": "SW3",
+                    "matrix": [
+                        2,
+                        0
+                    ],
+                    "w": 1.5,
+                    "x": 1.25,
+                    "y": 2.25
+                },
+                {
+                    "label": "SW65",
+                    "matrix": [
+                        8,
+                        5
+                    ],
+                    "x": 16.25,
+                    "y": 2.25
+                },
+                {
+                    "label": "SW69",
+                    "matrix": [
+                        8,
+                        6
+                    ],
+                    "w": 1.5,
+                    "x": 17.25,
+                    "y": 2.25
+                },
+                {
+                    "label": "SW4",
+                    "matrix": [
+                        3,
+                        0
+                    ],
+                    "w": 1.75,
+                    "x": 0.75,
+                    "y": 3.25
+                },
+                {
+                    "label": "SW66",
+                    "matrix": [
+                        9,
+                        5
+                    ],
+                    "x": 16.5,
+                    "y": 3.25
+                },
+                {
+                    "label": "SW70",
+                    "matrix": [
+                        9,
+                        6
+                    ],
+                    "w": 1.25,
+                    "x": 17.5,
+                    "y": 3.25
+                },
+                {
+                    "label": "UP",
+                    "matrix": [
+                        6,
+                        3
+                    ],
+                    "x": 9,
+                    "y": 4
+                },
+                {
+                    "label": "SW5",
+                    "matrix": [
+                        4,
+                        0
+                    ],
+                    "w": 1.75,
+                    "x": 0.5,
+                    "y": 4.25
+                },
+                {
+                    "label": "SW67",
+                    "matrix": [
+                        10,
+                        5
+                    ],
+                    "x": 16.75,
+                    "y": 4.25
+                },
+                {
+                    "label": "SW71",
+                    "matrix": [
+                        10,
+                        6
+                    ],
+                    "x": 17.75,
+                    "y": 4.25
+                },
+                {
+                    "label": "LEFT",
+                    "matrix": [
+                        6,
+                        4
+                    ],
+                    "x": 8,
+                    "y": 5
+                },
+                {
+                    "label": "PUSH",
+                    "matrix": [
+                        6,
+                        7
+                    ],
+                    "x": 9,
+                    "y": 5
+                },
+                {
+                    "label": "RIGHT",
+                    "matrix": [
+                        6,
+                        6
+                    ],
+                    "x": 10,
+                    "y": 5
+                },
+                {
+                    "label": "SW6",
+                    "matrix": [
+                        5,
+                        0
+                    ],
+                    "w": 1.25,
+                    "x": 0.75,
+                    "y": 5.25
+                },
+                {
+                    "label": "SW35",
+                    "matrix": [
+                        2,
+                        6
+                    ],
+                    "x": 16.75,
+                    "y": 5.25
+                },
+                {
+                    "label": "DOWN",
+                    "matrix": [
+                        6,
+                        5
+                    ],
+                    "x": 9,
+                    "y": 6
+                },
+                {
+                    "label": "SW34",
+                    "matrix": [
+                        3,
+                        6
+                    ],
+                    "x": 15.75,
+                    "y": 6.25
+                },
+                {
+                    "label": "SW36",
+                    "matrix": [
+                        4,
+                        6
+                    ],
+                    "x": 16.75,
+                    "y": 6.25
+                },
+                {
+                    "label": "SW37",
+                    "matrix": [
+                        5,
+                        6
+                    ],
+                    "x": 17.75,
+                    "y": 6.25
+                },
+                {
+                    "label": "SW10",
+                    "matrix": [
+                        4,
+                        1
+                    ],
+                    "x": 2.5,
+                    "y": 4.25
+                },
+                {
+                    "label": "SW15",
+                    "matrix": [
+                        4,
+                        2
+                    ],
+                    "x": 3.5,
+                    "y": 4.25
+                },
+                {
+                    "label": "SW20",
+                    "matrix": [
+                        4,
+                        3
+                    ],
+                    "x": 4.5,
+                    "y": 4.25
+                },
+                {
+                    "label": "SW26",
+                    "matrix": [
+                        4,
+                        4
+                    ],
+                    "x": 5.5,
+                    "y": 4.25
+                },
+                {
+                    "label": "SW32",
+                    "matrix": [
+                        4,
+                        5
+                    ],
+                    "x": 6.5,
+                    "y": 4.25
+                },
+                {
+                    "label": "SW11",
+                    "matrix": [
+                        5,
+                        1
+                    ],
+                    "x": 2.5,
+                    "y": 5.25
+                },
+                {
+                    "label": "SW9",
+                    "matrix": [
+                        3,
+                        1
+                    ],
+                    "x": 2.75,
+                    "y": 3.25
+                },
+                {
+                    "label": "SW14",
+                    "matrix": [
+                        3,
+                        2
+                    ],
+                    "x": 3.75,
+                    "y": 3.25
+                },
+                {
+                    "label": "SW19",
+                    "matrix": [
+                        3,
+                        3
+                    ],
+                    "x": 4.75,
+                    "y": 3.25
+                },
+                {
+                    "label": "SW25",
+                    "matrix": [
+                        3,
+                        4
+                    ],
+                    "x": 5.75,
+                    "y": 3.25
+                },
+                {
+                    "label": "SW31",
+                    "matrix": [
+                        3,
+                        5
+                    ],
+                    "x": 6.75,
+                    "y": 3.25
+                },
+                {
+                    "label": "SW8",
+                    "matrix": [
+                        2,
+                        1
+                    ],
+                    "x": 3,
+                    "y": 2.25
+                },
+                {
+                    "label": "SW13",
+                    "matrix": [
+                        2,
+                        2
+                    ],
+                    "x": 4,
+                    "y": 2.25
+                },
+                {
+                    "label": "SW18",
+                    "matrix": [
+                        2,
+                        3
+                    ],
+                    "x": 5,
+                    "y": 2.25
+                },
+                {
+                    "label": "SW24",
+                    "matrix": [
+                        2,
+                        4
+                    ],
+                    "x": 6,
+                    "y": 2.25
+                },
+                {
+                    "label": "SW30",
+                    "matrix": [
+                        2,
+                        5
+                    ],
+                    "x": 7,
+                    "y": 2.25
+                },
+                {
+                    "label": "SW7",
+                    "matrix": [
+                        1,
+                        1
+                    ],
+                    "x": 3.25,
+                    "y": 1.25
+                },
+                {
+                    "label": "SW12",
+                    "matrix": [
+                        1,
+                        2
+                    ],
+                    "x": 4.25,
+                    "y": 1.25
+                },
+                {
+                    "label": "SW17",
+                    "matrix": [
+                        1,
+                        3
+                    ],
+                    "x": 5.25,
+                    "y": 1.25
+                },
+                {
+                    "label": "SW23",
+                    "matrix": [
+                        1,
+                        4
+                    ],
+                    "x": 6.25,
+                    "y": 1.25
+                },
+                {
+                    "label": "SW29",
+                    "matrix": [
+                        1,
+                        5
+                    ],
+                    "x": 7.25,
+                    "y": 1.25
+                },
+                {
+                    "label": "SW21",
+                    "matrix": [
+                        5,
+                        3
+                    ],
+                    "w": 1.25,
+                    "x": 5.25,
+                    "y": 6.25
+                },
+                {
+                    "label": "SW27",
+                    "matrix": [
+                        5,
+                        4
+                    ],
+                    "w": 1.25,
+                    "x": 6.5,
+                    "y": 6.25
+                },
+                {
+                    "label": "SW33",
+                    "matrix": [
+                        5,
+                        5
+                    ],
+                    "w": 1.25,
+                    "x": 7.75,
+                    "y": 6.25
+                },
+                {
+                    "label": "SW43",
+                    "matrix": [
+                        11,
+                        0
+                    ],
+                    "w": 1.25,
+                    "x": 10,
+                    "y": 6.25
+                },
+                {
+                    "label": "SW49",
+                    "matrix": [
+                        11,
+                        1
+                    ],
+                    "w": 1.25,
+                    "x": 11.25,
+                    "y": 6.25
+                },
+                {
+                    "label": "SW55",
+                    "matrix": [
+                        11,
+                        2
+                    ],
+                    "w": 1.25,
+                    "x": 12.5,
+                    "y": 6.25
+                },
+                {
+                    "label": "SW39",
+                    "matrix": [
+                        7,
+                        0
+                    ],
+                    "x": 10.75,
+                    "y": 1.25
+                },
+                {
+                    "label": "SW45",
+                    "matrix": [
+                        7,
+                        1
+                    ],
+                    "x": 11.75,
+                    "y": 1.25
+                },
+                {
+                    "label": "SW51",
+                    "matrix": [
+                        7,
+                        2
+                    ],
+                    "x": 12.75,
+                    "y": 1.25
+                },
+                {
+                    "label": "SW56",
+                    "matrix": [
+                        7,
+                        3
+                    ],
+                    "x": 13.75,
+                    "y": 1.25
+                },
+                {
+                    "label": "SW60",
+                    "matrix": [
+                        7,
+                        4
+                    ],
+                    "x": 14.75,
+                    "y": 1.25
+                },
+                {
+                    "label": "SW40",
+                    "matrix": [
+                        8,
+                        0
+                    ],
+                    "x": 11,
+                    "y": 2.25
+                },
+                {
+                    "label": "SW46",
+                    "matrix": [
+                        8,
+                        1
+                    ],
+                    "x": 12,
+                    "y": 2.25
+                },
+                {
+                    "label": "SW52",
+                    "matrix": [
+                        8,
+                        2
+                    ],
+                    "x": 13,
+                    "y": 2.25
+                },
+                {
+                    "label": "SW57",
+                    "matrix": [
+                        8,
+                        3
+                    ],
+                    "x": 14,
+                    "y": 2.25
+                },
+                {
+                    "label": "SW61",
+                    "matrix": [
+                        8,
+                        4
+                    ],
+                    "x": 15,
+                    "y": 2.25
+                },
+                {
+                    "label": "SW41",
+                    "matrix": [
+                        9,
+                        0
+                    ],
+                    "x": 11.25,
+                    "y": 3.25
+                },
+                {
+                    "label": "SW47",
+                    "matrix": [
+                        9,
+                        1
+                    ],
+                    "x": 12.25,
+                    "y": 3.25
+                },
+                {
+                    "label": "SW53",
+                    "matrix": [
+                        9,
+                        2
+                    ],
+                    "x": 13.25,
+                    "y": 3.25
+                },
+                {
+                    "label": "SW58",
+                    "matrix": [
+                        9,
+                        3
+                    ],
+                    "x": 14.25,
+                    "y": 3.25
+                },
+                {
+                    "label": "SW62",
+                    "matrix": [
+                        9,
+                        4
+                    ],
+                    "x": 15.25,
+                    "y": 3.25
+                },
+                {
+                    "label": "SW42",
+                    "matrix": [
+                        10,
+                        0
+                    ],
+                    "x": 11.5,
+                    "y": 4.25
+                },
+                {
+                    "label": "SW48",
+                    "matrix": [
+                        10,
+                        1
+                    ],
+                    "x": 12.5,
+                    "y": 4.25
+                },
+                {
+                    "label": "SW54",
+                    "matrix": [
+                        10,
+                        2
+                    ],
+                    "x": 13.5,
+                    "y": 4.25
+                },
+                {
+                    "label": "SW59",
+                    "matrix": [
+                        10,
+                        3
+                    ],
+                    "x": 14.5,
+                    "y": 4.25
+                },
+                {
+                    "label": "SW63",
+                    "matrix": [
+                        10,
+                        4
+                    ],
+                    "x": 15.5,
+                    "y": 4.25
+                }
+            ]
+        }
+    }
+}

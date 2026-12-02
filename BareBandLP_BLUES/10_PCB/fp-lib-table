@@ -1,0 +1,7 @@
+(fp_lib_table
+	(version 7)
+	(lib (name "kirin-lib") (type "KiCad") (uri "${KIPRJMOD}/../90_Library/kirin-lib.pretty") (options "") (descr "BareBandLP 自作フットプリント (MIT)"))
+	(lib (name "isw-kbd") (type "KiCad") (uri "${KIPRJMOD}/../90_Library/third-party/isw-kbd-lib/isw-kbd.pretty") (options "") (descr "isw-kbd-lib (MIT) 抜粋・3Dモデル追加"))
+	(lib (name "kbd_Parts") (type "KiCad") (uri "${KIPRJMOD}/../90_Library/third-party/Salicylic_kbd_Library/kbd_Parts.pretty") (options "") (descr "Salicylic_kbd_Library (MIT) 抜粋"))
+	(lib (name "BrownSugar_KBD") (type "KiCad") (uri "${KIPRJMOD}/../90_Library/third-party/koktoh/BrownSugar_KBD/BrownSugar_KBD.pretty") (options "") (descr "BrownSugar_KBD_KiCad_Library (MIT) 抜粋"))
+)

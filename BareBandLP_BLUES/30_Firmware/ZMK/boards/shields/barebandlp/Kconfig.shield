@@ -1,0 +1,5 @@
+# Copyright (c) 2026 Kirin-sha
+# SPDX-License-Identifier: MIT
+
+config SHIELD_BAREBANDLP
+    def_bool $(shields_list_contains,barebandlp)

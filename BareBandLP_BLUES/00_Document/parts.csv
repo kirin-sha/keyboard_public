@@ -1,0 +1,70 @@
+﻿部品ID,同梱の有無,店名,商品名・型番,URL,入数・単位,価格（円・税込）,優先,確認日,備考
+case-bottom-lofi,自分で発注,JLCCNC,,https://jlccnc.com/jp,1個,1900,1,,粉体塗装の場合の参考
+case-bottom-remix,自分で発注,JLCCNC,,https://jlccnc.com/jp,1個,1900,1,,粉体塗装の場合の参考
+case-plate-2mm,自分で発注,JLCCNC,,https://jlccnc.com/jp,1個,2000,1,,粉体塗装の場合の参考
+case-plate-3mm,自分で発注,JLCCNC,,https://jlccnc.com/jp,1個,2700,1,,粉体塗装の場合の参考
+case-patchplate-thumb,自分で発注,JLCCNC,,https://jlccnc.com/jp,2個,800,1,,BBLP_PatchPlate_Thumb（3mm）×2
+case-patchplate-arrow,自分で発注,JLCCNC,,https://jlccnc.com/jp,1個,700,1,,BBLP_PatchPlate_Arrow（3mm）×1
+case-deco-lofi,自分で発注,JLCCNC,,https://jlccnc.com/jp,1個,2200,1,,粉体塗装の場合の参考
+case-deco-lofi-nc,自分で発注,JLCCNC,,https://jlccnc.com/jp,1個,2200,1,,粉体塗装の場合の参考
+case-deco-remix,自分で発注,JLCCNC,,https://jlccnc.com/jp,1個,2300,1,,粉体塗装の場合の参考
+case-deco-remix-nc,自分で発注,JLCCNC,,https://jlccnc.com/jp,1個,2300,1,,粉体塗装の場合の参考
+band-25mm,市販品を購入,そのほか,無地シリコンリストバンド,https://www.rocket-wristband.com/products/detail/3,1個,500,1,,
+band-20mm,市販品を購入,そのほか,無地シリコンリストバンド,https://www.rocket-wristband.com/products/detail/3,1個,500,1,,
+band-12mm,市販品を購入,Amazon,無地シリコンリストバンド 幅12mm,https://www.amazon.co.jp/dp/B08CN56KCQ?tag=kirinsha05-22,10個,500,1,,
+band-12mm,市販品を購入,楽天,Popluxy 無地シリコンリストバンド 12個セット,https://hb.afl.rakuten.co.jp/ichiba/59e82e2a.0d7ab520.59e82e2b.b3f4c66c/_RTLink157856?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fburiruby%2Ffegwssl4lselszf3q33g45bl3a%2F,12個,892,,2026/11/24,送料無料。幅12mmか要確認
+tape-hanenite-3t-10w,市販品を購入,Amazon,ハネナイトテープ 厚さ3mm・幅10mm,https://www.amazon.co.jp/dp/B00E0GQLT4?tag=kirinsha05-22,1個,800,1,,
+tape-hanenite-3t-10w,市販品を購入,楽天,和気産業 ハネナイト粘着付 HNT006（3×30×500mm）,https://hb.afl.rakuten.co.jp/ichiba/59e82e87.1ca6bd09.59e82e88.b6ae20dc/_RTLink157856?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fbaraheiwa%2F20260118172407_231%2F,1個,1140,,2026/11/24,送料込み
+tape-hanenite-1t-10w,市販品を購入,Amazon,ハネナイトテープ 厚さ1mm・幅10mm,https://www.amazon.co.jp/dp/B00E0GQLSK?tag=kirinsha05-22,1個,800,1,,
+tape-hanenite-1t-10w,市販品を購入,楽天,和気産業 ハネナイト粘着付 HNT003（1×30×500mm）,https://hb.afl.rakuten.co.jp/ichiba/12e25e26.080c3f31.12e25e27.56ecea42/_RTLink157856?pc=https%3A%2F%2Fproduct.rakuten.co.jp%2Fproduct%2F-%2Fd6ccf7c27b32feafffde1a478f43f985%2F,1個,1019,,2026/11/24,商品比較ページ（最安値・送料無料）
+sw-chocv2,市販品を購入,Talpkeyboard,Kailh Choc V2,https://shop.talpkeyboard.com/collections/kailh-chocv2?ref=kirinsha,5個,400,1,,
+sw-chocv2,市販品を購入,遊舎工房,Kailh Choc V2,https://shop.yushakobo.jp/collections/choc-v2,35個,3500,,,
+sw-mx,市販品を購入,Talpkeyboard,MX互換スイッチ,https://shop.talpkeyboard.com/collections/cherrymx-keyswitch?ref=kirinsha,5個,500,1,,
+sw-mx,市販品を購入,遊舎工房,MX互換スイッチ,https://shop.yushakobo.jp/collections/cherry-mx-clone,35個,2800,,,
+socket-chocv2,市販品を購入,Talpkeyboard,Kailh Choc用ホットスワップソケット,https://shop.talpkeyboard.com/products/choc-kailh-pcbsocket-10?ref=kirinsha,10個,120,1,,
+socket-chocv2,市販品を購入,遊舎工房,Kailh Choc用ホットスワップソケット,https://shop.yushakobo.jp/collections/electronic-components/products/a01ps?variant=37665172553889,10個,190,,,
+keycap-1u,市販品を購入,YUZU keycap,,https://yuzukeycaps.com/,77個,12000,1,,1u〜1.75u・凸1.25uを含む77個セットの参考価格（セットで1つ注文）
+keycap-1.25u,市販品を購入,YUZU keycap,,https://yuzukeycaps.com/,77個,,1,,1uの行のセットに含まれます
+keycap-1.5u,市販品を購入,YUZU keycap,,https://yuzukeycaps.com/,77個,,1,,1uの行のセットに含まれます
+keycap-1.75u,市販品を購入,YUZU keycap,,https://yuzukeycaps.com/,77個,,1,,1uの行のセットに含まれます
+keycap-convex-1.25u,市販品を購入,YUZU keycap,,https://yuzukeycaps.com/,77個,,1,,1uの行のセットに含まれます
+pcb-bblp,PCBキット,キリン舎,,,,5000,1,,
+mcu-bmp-boost,市販品を購入,遊舎工房,BLE Micro Pro BOOST,https://shop.yushakobo.jp/products/10737,1個,5000,2,,
+mcu-bmp-boost,市販品を購入,Booth,BLE Micro Pro BOOST,https://booth.pm/ja/items/1177319,1個,5000,1,,
+mcu-promicro-typec,市販品を購入,スイッチサイエンス,key micro（ABK-001）,https://www.switch-science.com/products/8914,1個,2880,2,2026/11/22,
+mcu-promicro-typec,市販品を購入,Booth,key micro（ABK-001）,https://booth.pm/ja/items/3647370,1個,2880,2,2026/11/22,
+mcu-promicro-typec,市販品を購入,Talpkeyboard,Pro Micro Type-C（ATmega32U4）,https://shop.talpkeyboard.com/products/promicro-atmega32u4mu-5v16mhz-usb-c?ref=kirinsha,1個,900,1,,
+mcu-promicro-typec,市販品を購入,遊舎工房,Pro Micro Type-C版,https://shop.yushakobo.jp/collections/controllerboard/products/3905,1個,1300,,,
+mcu-promicro-RP2040,市販品を購入,Amazon,SparkFun Pro Micro RP2040,https://www.amazon.co.jp/dp/B09KDS6CGN?tag=kirinsha05-22,1個,2857,1,2026/11/22,
+mcu-promicro-RP2040,市販品を購入,Shirogane Lab,RP2040 ProMicro,https://shiroganelab.com/products/rp2040-promicro,1個,880,,,
+mcu-promicro-RP2040,市販品を購入,スイッチサイエンス,Adafruit KB2040（ADA-5302）,https://www.switch-science.com/products/7901,1個,1870,,2026/11/22,
+conthrough-2.5-12p,市販品を購入,Talpkeyboard,マックエイト コンスルー 2.5mm 12ピン,https://shop.talpkeyboard.com/collections/mac8conthrough?ref=kirinsha,1個,230,1,,
+conthrough-2.5-12p,市販品を購入,遊舎工房,マックエイト コンスルー 2.5mm,https://shop.yushakobo.jp/collections/electronic-components/products/31,1個,240,,,
+conthrough-2.5-13p,市販品を購入,遊舎工房,マックエイト コンスルー 2.5mm,https://shop.yushakobo.jp/collections/electronic-components/products/31,1個,260,1,,
+conthrough-6.0-4p,市販品を購入,秋月電子,コンスルー 6.0mm 4ピン,https://akizukidenshi.com/catalog/g/g115594/,1個,130,1,,
+conthrough-6.0-5p,市販品を購入,秋月電子,コンスルー 6.0mm 5ピン,https://akizukidenshi.com/catalog/g/g115595/,1個,160,1,,
+conthrough-6.0-6p,市販品を購入,秋月電子,コンスルー 6.0mm 6ピン,https://akizukidenshi.com/catalog/g/g115596/,1個,190,1,,
+enc-ano,市販品を購入,スイッチサイエンス,Adafruit ANO（ADA-5001）,https://www.switch-science.com/products/9223,1個,1870,2,2026/11/22,
+enc-ano,市販品を購入,マルツ/Digikey,Adafruit ANO（5001）,https://www.digikey.jp/ja/products/detail/adafruit-industries-llc/5001/15277532,1個,1500,1,,
+enc-ano,オプション_Lo-Fiオプション,キリン舎,,,,,,,
+enc-rkjxt,市販品を購入,マルツ,RKJXT1F42001,https://www.marutsu.co.jp/pc/i/1527181/,1個,1815,1,2026/11/22,
+enc-rkjxt,市販品を購入,マルツ/Digikey,RKJXT1F42001,https://www.digikey.jp/ja/products/detail/alps-alpine/RKJXT1F42001/19529127,1個,1500,1,,
+enc-rkjxt,オプション_Re-Mixオプション,キリン舎,,,,,,,
+enc-rkjxt,市販品を購入,楽天,Alps RKJXT1F42001,https://hb.afl.rakuten.co.jp/ichiba/59e82f1b.87c21a40.59e82f1c.f43d21d4/_RTLink157856?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fprolabshop%2F63-4672-55%2F,1個,2699,,2026/11/24,送料込み
+knob-rkjxt,市販品を購入,Booth,RKJXT1F42001用ノブ,https://tarohayashi.booth.pm/items/7611316,1セット,520,1,,ノブ＋Cannonball LL用ステムを追加
+knob-rkjxt,市販品を購入,Booth,RKJXT1F42001用ノブ＋カバー,https://darakuneko.booth.pm/items/5074157,1セット,900,,,RKJXT1F42001用ノブ＋カバーの場合
+knob-rkjxt,,キリン舎,,,,,,,
+switch-ss12sdp2,市販品を購入,マルツ,SS-12SDP2,https://www.marutsu.co.jp/pc/i/14846/,1個,114,1,2026/11/22,SS-12D00G3などの2.5mmピッチのスイッチも利用可能です
+switch-ss12sdp2,市販品を購入,秋月電子,SS-12SDP2,https://akizukidenshi.com/catalog/g/g115643/,1個,110,1,,SS-12D00G3などの2.5mmピッチのスイッチも利用可能です
+switch-ss12sdp2,オプション_無線オプション,キリン舎,SS-12SDP2,,,,,,
+switch-ss12sdp2,市販品を購入,楽天,SS-12SDP2,https://hb.afl.rakuten.co.jp/ichiba/59e82fb6.93772624.59e82fb7.2a993b14/_RTLink157856?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fmarutsuelec%2F14846%2F,1個,125,,2026/11/24,
+led-sk6812mini-e,市販品を購入,遊舎工房,SK6812MINI-E,https://shop.yushakobo.jp/products/sk6812mini-e-10,10個,385,1,,
+led-sk6812mini-e,市販品を購入,秋月電子,SK6812MINI-E,https://akizukidenshi.com/catalog/g/g115478/,5個,130,,,
+led-sk6812mini-e,市販品を購入,Amazon,SK6812MINI-E,https://www.amazon.co.jp/dp/B09DSYHCQB?tag=kirinsha05-22,50個,1100,,,
+battbox-aaa,市販品を購入,秋月電子,BH-411-4P24,https://akizukidenshi.com/catalog/g/g102670/,1個,50,,,参考は互換品です
+battbox-aaa,市販品を購入,マルツ/Digikey,GB-BH-4X1-WP,https://www.marutsu.co.jp/pc/i/595611/,1個,50,1,,参考は互換品です
+battbox-aaa,オプション_無線オプション,キリン舎,,,,,,,
+battery-aaa,市販品を購入,Amazon,エネループ BK-4MCC/4SA,https://www.amazon.co.jp/dp/B0BY8WNNMG?tag=kirinsha05-22,4本,1540,1,2026/11/22,
+battery-aaa,市販品を購入,楽天,エネループ BK-4MCD/4H,https://hb.afl.rakuten.co.jp/ichiba/12e25e26.080c3f31.12e25e27.56ecea42/_RTLink157856?pc=https%3A%2F%2Fproduct.rakuten.co.jp%2Fproduct%2F-%2Fe62498606f4e65168bfa32b5e9880a2a%2F,4本,1991,1,2026/11/22,
+battery-aaa,市販品を購入,Amazon,カラフル充電池,https://www.amazon.co.jp/dp/B08922RZMD?tag=kirinsha05-22,10本,1300,1,,カラフルな充電池
+battery-aaa,市販品を購入,Amazon,アルカリ乾電池,https://www.amazon.co.jp/dp/B00NTCHCU2?tag=kirinsha05-22,20本,700,1,,アルカリ乾電池

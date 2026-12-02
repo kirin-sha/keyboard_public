@@ -1,0 +1,10 @@
+# KiCad の作業ファイル
+*-backups/
+*.kicad_prl
+*.lck
+fp-info-cache
+_autosave-*
+*.bak
+
+# 再配布できない外部データ
+/90_Library/_external/

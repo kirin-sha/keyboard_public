@@ -1,0 +1,179 @@
+/*
+ * Copyright (c) 2026 Kirin-sha
+ * SPDX-License-Identifier: MIT
+ *
+ * BareBandLP BLUES（BareBandLP_BLUES-PCB）
+ * ピンは Pro Micro 互換の番号（&pro_micro N = Arduino の D 番号）で書いている。
+ *
+ *   ROW0..5 : D7(6) B6(10) B5(9) B4(8) E6(7) C6(5)
+ *   COL0..7 : B3(14) F7(18) F6(19) F5(20) D3(1) D2(0) F4(21) B1(15) ※COL7 は4 方向スイッチのセンタープッシュ
+ *   エンコーダ A/B : D1(2) / D0(3)
+ *   インジケーター : B2(16)
+ *   アンダーグロー : D4(4) … ボード別の boards/<board>.overlay で定義
+ */
+
+#include <dt-bindings/zmk/matrix_transform.h>
+#include <physical_layouts.dtsi>
+
+/ {
+    chosen {
+        zmk,kscan = &kscan0;
+        zmk,physical-layout = &physical_layout0;
+    };
+
+    /*
+     * 二重マトリクス。論理 12 行 x 8 列。
+     *   行 0〜5  : ROW を Low にして COL を読む（左手側、上段左 3 キー、矢印キー）
+     *   行 6〜11 : COL を Low にして ROW を読む（右手側、上段右 3 キー、4 方向スイッチ）
+     * Deep Sleep からの復帰は行 0〜5 のキー（左手側か矢印キー）で行う。
+     */
+    kscan0: kscan {
+        compatible = "zmk,kscan-gpio-duplex-matrix";
+
+        row-gpios
+            = <&pro_micro 6  (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>   // ROW0 D7
+            , <&pro_micro 10 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>   // ROW1 B6
+            , <&pro_micro 9  (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>   // ROW2 B5
+            , <&pro_micro 8  (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>   // ROW3 B4
+            , <&pro_micro 7  (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>   // ROW4 E6
+            , <&pro_micro 5  (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>   // ROW5 C6
+            ;
+        col-gpios
+            = <&pro_micro 14 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>   // COL0 B3
+            , <&pro_micro 18 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>   // COL1 F7
+            , <&pro_micro 19 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>   // COL2 F6
+            , <&pro_micro 20 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>   // COL3 F5
+            , <&pro_micro 1  (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>   // COL4 D3
+            , <&pro_micro 0  (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>   // COL5 D2
+            , <&pro_micro 21 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>   // COL6 F4
+            , <&pro_micro 15 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>   // COL7 B1（中央ボタン）
+            ;
+    };
+
+    default_transform: keymap_transform_0 {
+        compatible = "zmk,matrix-transform";
+        rows = <12>;
+        columns = <8>;
+        map = <
+            RC(0,3) RC(0,4) RC(0,5) RC(6,0) RC(6,1) RC(6,2)  // 上段
+            RC(0,0) RC(1,0) RC(1,1) RC(1,2) RC(1,3) RC(1,4) RC(1,5) RC(7,0) RC(7,1) RC(7,2) RC(7,3) RC(7,4) RC(7,5) RC(7,6) RC(11,6)  // 数字
+            RC(2,0) RC(2,1) RC(2,2) RC(2,3) RC(2,4) RC(2,5) RC(8,0) RC(8,1) RC(8,2) RC(8,3) RC(8,4) RC(8,5) RC(8,6)  // Q段
+            RC(3,0) RC(3,1) RC(3,2) RC(3,3) RC(3,4) RC(3,5) RC(9,0) RC(9,1) RC(9,2) RC(9,3) RC(9,4) RC(9,5) RC(9,6)  // A段
+            RC(4,0) RC(4,1) RC(4,2) RC(4,3) RC(4,4) RC(4,5) RC(10,0) RC(10,1) RC(10,2) RC(10,3) RC(10,4) RC(10,5) RC(10,6)  // Z段
+            RC(5,0) RC(5,1) RC(5,3) RC(5,4) RC(5,5) RC(11,0) RC(11,1) RC(11,2)  // 最下段
+            RC(6,3) RC(6,4) RC(6,7) RC(6,6) RC(6,5)  // 4 方向スイッチ
+            RC(2,6) RC(3,6) RC(4,6) RC(5,6)  // 矢印
+        >;
+    };
+
+    physical_layout0: physical_layout_0 {
+        compatible = "zmk,physical-layout";
+        display-name = "BareBandLP BLUES";
+        transform = <&default_transform>;
+        kscan = <&kscan0>;
+        // 位置は Vial と同じく回転なしの配置（単位 1/100 キー）
+        keys  //                     w   h    x    y  rot rx ry
+            = <&key_physical_attrs 100 100  600    0 0 0 0>  // 0,3
+            , <&key_physical_attrs 100 100  700    0 0 0 0>  // 0,4
+            , <&key_physical_attrs 100 100  800    0 0 0 0>  // 0,5
+            , <&key_physical_attrs 100 100 1000    0 0 0 0>  // 6,0
+            , <&key_physical_attrs 100 100 1100    0 0 0 0>  // 6,1
+            , <&key_physical_attrs 100 100 1200    0 0 0 0>  // 6,2
+            , <&key_physical_attrs 100 100    0  125 0 0 0>  // 0,0
+            , <&key_physical_attrs 100 100  200  125 0 0 0>  // 1,0
+            , <&key_physical_attrs 100 100  325  125 0 0 0>  // 1,1
+            , <&key_physical_attrs 100 100  425  125 0 0 0>  // 1,2
+            , <&key_physical_attrs 100 100  525  125 0 0 0>  // 1,3
+            , <&key_physical_attrs 100 100  625  125 0 0 0>  // 1,4
+            , <&key_physical_attrs 100 100  725  125 0 0 0>  // 1,5
+            , <&key_physical_attrs 100 100 1075  125 0 0 0>  // 7,0
+            , <&key_physical_attrs 100 100 1175  125 0 0 0>  // 7,1
+            , <&key_physical_attrs 100 100 1275  125 0 0 0>  // 7,2
+            , <&key_physical_attrs 100 100 1375  125 0 0 0>  // 7,3
+            , <&key_physical_attrs 100 100 1475  125 0 0 0>  // 7,4
+            , <&key_physical_attrs 100 100 1600  125 0 0 0>  // 7,5
+            , <&key_physical_attrs 100 100 1700  125 0 0 0>  // 7,6
+            , <&key_physical_attrs 100 100 1800  125 0 0 0>  // 11,6
+            , <&key_physical_attrs 150 100  125  225 0 0 0>  // 2,0
+            , <&key_physical_attrs 100 100  300  225 0 0 0>  // 2,1
+            , <&key_physical_attrs 100 100  400  225 0 0 0>  // 2,2
+            , <&key_physical_attrs 100 100  500  225 0 0 0>  // 2,3
+            , <&key_physical_attrs 100 100  600  225 0 0 0>  // 2,4
+            , <&key_physical_attrs 100 100  700  225 0 0 0>  // 2,5
+            , <&key_physical_attrs 100 100 1100  225 0 0 0>  // 8,0
+            , <&key_physical_attrs 100 100 1200  225 0 0 0>  // 8,1
+            , <&key_physical_attrs 100 100 1300  225 0 0 0>  // 8,2
+            , <&key_physical_attrs 100 100 1400  225 0 0 0>  // 8,3
+            , <&key_physical_attrs 100 100 1500  225 0 0 0>  // 8,4
+            , <&key_physical_attrs 100 100 1625  225 0 0 0>  // 8,5
+            , <&key_physical_attrs 150 100 1725  225 0 0 0>  // 8,6
+            , <&key_physical_attrs 175 100   75  325 0 0 0>  // 3,0
+            , <&key_physical_attrs 100 100  275  325 0 0 0>  // 3,1
+            , <&key_physical_attrs 100 100  375  325 0 0 0>  // 3,2
+            , <&key_physical_attrs 100 100  475  325 0 0 0>  // 3,3
+            , <&key_physical_attrs 100 100  575  325 0 0 0>  // 3,4
+            , <&key_physical_attrs 100 100  675  325 0 0 0>  // 3,5
+            , <&key_physical_attrs 100 100 1125  325 0 0 0>  // 9,0
+            , <&key_physical_attrs 100 100 1225  325 0 0 0>  // 9,1
+            , <&key_physical_attrs 100 100 1325  325 0 0 0>  // 9,2
+            , <&key_physical_attrs 100 100 1425  325 0 0 0>  // 9,3
+            , <&key_physical_attrs 100 100 1525  325 0 0 0>  // 9,4
+            , <&key_physical_attrs 100 100 1650  325 0 0 0>  // 9,5
+            , <&key_physical_attrs 125 100 1750  325 0 0 0>  // 9,6
+            , <&key_physical_attrs 175 100   50  425 0 0 0>  // 4,0
+            , <&key_physical_attrs 100 100  250  425 0 0 0>  // 4,1
+            , <&key_physical_attrs 100 100  350  425 0 0 0>  // 4,2
+            , <&key_physical_attrs 100 100  450  425 0 0 0>  // 4,3
+            , <&key_physical_attrs 100 100  550  425 0 0 0>  // 4,4
+            , <&key_physical_attrs 100 100  650  425 0 0 0>  // 4,5
+            , <&key_physical_attrs 100 100 1150  425 0 0 0>  // 10,0
+            , <&key_physical_attrs 100 100 1250  425 0 0 0>  // 10,1
+            , <&key_physical_attrs 100 100 1350  425 0 0 0>  // 10,2
+            , <&key_physical_attrs 100 100 1450  425 0 0 0>  // 10,3
+            , <&key_physical_attrs 100 100 1550  425 0 0 0>  // 10,4
+            , <&key_physical_attrs 100 100 1675  425 0 0 0>  // 10,5
+            , <&key_physical_attrs 100 100 1775  425 0 0 0>  // 10,6
+            , <&key_physical_attrs 125 100   75  525 0 0 0>  // 5,0
+            , <&key_physical_attrs 100 100  250  525 0 0 0>  // 5,1
+            , <&key_physical_attrs 125 100  525  625 0 0 0>  // 5,3
+            , <&key_physical_attrs 125 100  650  625 0 0 0>  // 5,4
+            , <&key_physical_attrs 125 100  775  625 0 0 0>  // 5,5
+            , <&key_physical_attrs 125 100 1000  625 0 0 0>  // 11,0
+            , <&key_physical_attrs 125 100 1125  625 0 0 0>  // 11,1
+            , <&key_physical_attrs 125 100 1250  625 0 0 0>  // 11,2
+            , <&key_physical_attrs 100 100  900  300 0 0 0>  // 6,3
+            , <&key_physical_attrs 100 100  800  400 0 0 0>  // 6,4
+            , <&key_physical_attrs 100 100  900  400 0 0 0>  // 6,7
+            , <&key_physical_attrs 100 100 1000  400 0 0 0>  // 6,6
+            , <&key_physical_attrs 100 100  900  500 0 0 0>  // 6,5
+            , <&key_physical_attrs 100 100 1675  525 0 0 0>  // 2,6
+            , <&key_physical_attrs 100 100 1575  625 0 0 0>  // 3,6
+            , <&key_physical_attrs 100 100 1675  625 0 0 0>  // 4,6
+            , <&key_physical_attrs 100 100 1775  625 0 0 0>  // 5,6
+            ;
+    };
+
+    // ANO エンコーダ（24 クリック/回転）。RKJXT1F42001 の場合は steps を合わせて調整する
+    encoder: encoder {
+        compatible = "alps,ec11";
+        a-gpios = <&pro_micro 2 (GPIO_ACTIVE_HIGH | GPIO_PULL_UP)>;
+        b-gpios = <&pro_micro 3 (GPIO_ACTIVE_HIGH | GPIO_PULL_UP)>;
+        steps = <96>;
+        status = "okay";
+    };
+
+    sensors: sensors {
+        compatible = "zmk,keymap-sensors";
+        sensors = <&encoder>;
+        triggers-per-rotation = <24>;
+    };
+
+    // インジケーター LED（SML811UTT86A）
+    // 光り方は src/status_led.c で BMP と同じにしている（接続状態と電池残量）
+    leds {
+        compatible = "gpio-leds";
+        indicator_led: indicator_led {
+            gpios = <&pro_micro 16 GPIO_ACTIVE_HIGH>;
+        };
+    };
+};

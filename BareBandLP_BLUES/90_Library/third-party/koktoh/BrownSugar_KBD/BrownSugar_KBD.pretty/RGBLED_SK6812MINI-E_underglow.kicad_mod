@@ -1,0 +1,159 @@
+(footprint "RGBLED_SK6812MINI-E_underglow"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(property "Reference" "REF**"
+		(at 0 -2.5 180)
+		(layer "F.SilkS")
+		(uuid "f3385721-66f7-43aa-9f5b-484dd3daf798")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "SK6812MINI-E"
+		(at 0 2.7 180)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "ed659553-fe0d-4f57-a563-bf7f1f2c6974")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "687beefb-56e7-40d0-a01c-e3b9a1a63aac")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "07aca62a-84d9-4b31-a652-5d243a513449")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(attr smd)
+	(duplicate_pad_numbers_are_jumpers no)
+	(fp_line
+		(start 1.5 0.1)
+		(end 3.6 0.1)
+		(stroke
+			(width 0.2)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "0091b2fe-4c79-47d9-bd02-22ad757f2f9e")
+	)
+	(fp_line
+		(start 3.6 0.1)
+		(end 3.6 1.4)
+		(stroke
+			(width 0.2)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "8e2baf2e-d921-49c9-a633-877b56b73324")
+	)
+	(fp_line
+		(start 3.6 1.4)
+		(end 1.5 1.4)
+		(stroke
+			(width 0.2)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "0529142c-4535-4951-917c-f8353df5dc5f")
+	)
+	(fp_line
+		(start -1.8 -1.55)
+		(end -1.8 1.55)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "Edge.Cuts")
+		(uuid "a2718903-06cb-4d55-9d04-2c271350ea4a")
+	)
+	(fp_line
+		(start -1.8 1.55)
+		(end 1.8 1.55)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "Edge.Cuts")
+		(uuid "ea402809-8f16-4331-bced-b9139044b863")
+	)
+	(fp_line
+		(start 1.8 -1.55)
+		(end -1.8 -1.55)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "Edge.Cuts")
+		(uuid "caa8f499-7faf-4a67-ab03-7e57c943fcd9")
+	)
+	(fp_line
+		(start 1.8 1.55)
+		(end 1.8 -1.55)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "Edge.Cuts")
+		(uuid "cf2e403d-dc15-4476-b530-325dc60b7a25")
+	)
+	(pad "1" smd rect
+		(at -2.55 -0.75)
+		(size 1.8 1)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "d1e27346-4326-402c-a603-65d69600fe6f")
+	)
+	(pad "2" smd rect
+		(at -2.55 0.75)
+		(size 1.8 1)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "35052e7b-2dd7-4fdb-9ea2-bd9693d93195")
+	)
+	(pad "3" smd rect
+		(at 2.55 0.75)
+		(size 1.8 1)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "b7305e97-3c22-4fab-bd1c-d224c4d13281")
+	)
+	(pad "4" smd rect
+		(at 2.55 -0.75)
+		(size 1.8 1)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "b2c13f7d-84e7-4d63-8dd3-ceb6899d4acb")
+	)
+	(embedded_fonts no)
+	(model "${KIPRJMOD}/../90_Library/third-party/koktoh/BrownSugar_KBD/BrownSugar_KBD.3D/SK6812MINI-E.step"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
+)

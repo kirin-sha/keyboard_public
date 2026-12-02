@@ -1,0 +1,5 @@
+(fp_lib_table
+	(version 7)
+	(lib (name "kbd_SW_Hole") (type "KiCad") (uri "${KIPRJMOD}/../../90_Library/third-party/Salicylic_kbd_Library/kbd_SW_Hole.pretty") (options "") (descr "Salicylic_kbd_Library (MIT) 抜粋"))
+	(lib (name "kirin-lib") (type "KiCad") (uri "${KIPRJMOD}/../../90_Library/kirin-lib.pretty") (options "") (descr "BareBandLP 自作フットプリント (MIT)"))
+)

@@ -1,0 +1,22 @@
+# Copyright (c) 2026 Kirin-sha
+# SPDX-License-Identifier: MIT
+
+DT_COMPAT_ZMK_KSCAN_GPIO_DUPLEX_MATRIX := zmk,kscan-gpio-duplex-matrix
+
+config ZMK_KSCAN_GPIO_DUPLEX_MATRIX
+    bool "GPIO duplex matrix kscan driver"
+    default $(dt_compat_enabled,$(DT_COMPAT_ZMK_KSCAN_GPIO_DUPLEX_MATRIX))
+    depends on KSCAN
+    select GPIO
+    select ZMK_DEBOUNCE
+
+config BAREBANDLP_STATUS_LED
+    bool "BareBandLP: show BLE connection and battery on the indicator LED (BMP compatible)"
+    default $(dt_nodelabel_enabled,indicator_led)
+    depends on ZMK_BLE
+    select GPIO
+
+config BAREBANDLP_ZDKM_AUTO_UNLOCK
+    bool "BareBandLP: unlock ZMK Dynamic Keymapper without pressing a key"
+    default y
+    depends on ZDKM && ZMK_USB

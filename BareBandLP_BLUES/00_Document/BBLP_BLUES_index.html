@@ -1,0 +1,480 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>BareBandLP BLUES</title>
+<meta name="description" content="ネジを使わず、ラバーバンドで留める自作キーボード BareBandLP BLUES。ビルドガイドと Configurator などの関連ページへの入り口です。">
+<meta property="og:title" content="BareBandLP BLUES">
+<meta property="og:description" content="ネジを使わず、ラバーバンドで留める自作キーボード。">
+<meta property="og:image" content="attachment/case_lofi.jpg?v=4">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..900&family=BIZ+UDPGothic:wght@400;700&display=swap">
+<style>
+/* BareBandLP BLUES 紹介ページ
+   ・地：Configurator の 3D 表示と同じ方眼のグレー。画像の背景となじませる
+   ・冒頭：ケースの上面図をそのまま図案にする（黄色の天板、四隅の黒いラバーバンド。奥 25mm・手前 20mm の比率）
+   ・ほかは静かに。色は黄・黒・グレーと、リンクの青だけ */
+:root{
+  color-scheme:light;
+  --plate:#efefef;      /* 3D 表示の地 */
+  --grid:#e3e3e3;       /* 方眼の線 */
+  --paper:#f8f8f7;      /* 面 */
+  --ink:#1f2024;
+  --ink-2:#4d4f55;
+  --ink-3:#74767c;
+  --rule:#d3d3d1;
+  --yellow:#f3bf1a;     /* 粉体塗装 Glossy Yellow に寄せた色 */
+  --yellow-deep:#d9a400;
+  --band:#26262a;       /* ラバーバンド */
+  --blue:#2350c2;       /* リンク */
+  --lofi:#1f5f8b;       /* Lo-Fi：低く落ち着いた青 */
+  --remix:#c0325c;      /* Re-Mix：高く明るい赤紫 */
+  --jp:"BIZ UDPGothic","Hiragino Sans","Yu Gothic",Meiryo,sans-serif;
+  --latin:"Archivo","BIZ UDPGothic",sans-serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;color:var(--ink);font-family:var(--jp);font-size:16px;line-height:1.9;
+  background-color:var(--plate);
+  background-image:
+    linear-gradient(var(--grid) 1px,transparent 1px),
+    linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:24px 24px;
+  -webkit-font-smoothing:antialiased;
+}
+img{display:block;max-width:100%;height:auto}
+a{color:var(--blue);text-underline-offset:.22em;text-decoration-thickness:1px}
+a:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:4px}
+.wrap{max-width:72rem;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+p{margin:0 0 1em}
+
+/* ---------- 冒頭：ケースの上面図 ---------- */
+.top{padding-top:clamp(20px,4vw,44px)}
+.case{
+  position:relative;background:var(--yellow);border-radius:14px;
+  padding:clamp(56px,9vw,104px) clamp(28px,9vw,120px) clamp(48px,7vw,84px);
+  box-shadow:0 1px 0 var(--yellow-deep) inset,0 -6px 0 var(--yellow-deep) inset,0 18px 40px -24px rgba(60,45,0,.45);
+}
+/* 四隅のラバーバンド。天板の外へ少し回り込む */
+.band{position:absolute;background:var(--band);width:clamp(84px,17%,210px);border-radius:7px;
+  box-shadow:0 2px 0 rgba(255,255,255,.08) inset,0 3px 6px rgba(0,0,0,.25)}
+.band.back{height:clamp(30px,4.2vw,48px);top:clamp(14px,2.2vw,24px)}
+.band.front{height:clamp(24px,3.4vw,38px);bottom:clamp(14px,2.2vw,24px)}
+.band.l{left:-8px}
+.band.r{right:-8px}
+.band::after{ /* スリット（幅 4mm）の位置 */
+  content:"";position:absolute;top:0;bottom:0;width:3px;background:#46464c}
+.band.l::after{right:18%}
+.band.r::after{left:18%}
+
+.case h1{
+  margin:0;font-family:var(--latin);font-weight:850;font-stretch:72%;
+  font-size:clamp(3rem,10.8vw,8rem);line-height:.86;letter-spacing:-.01em;color:var(--ink);
+}
+.case h1 span{display:inline}
+.headrow{display:flex;align-items:stretch;gap:clamp(12px,3vw,40px)}
+.headtext{flex:1;min-width:0}
+/* BLUES：レコード盤（黒い円盤。文字は円周に沿って並べ、盤全体がゆっくり回る。動きを減らす設定のときは止める） */
+.headrow .series{display:block;flex:none;align-self:flex-start;width:var(--disc,120px);height:var(--disc,120px);filter:drop-shadow(0 6px 0 rgba(60,45,0,.35)) drop-shadow(0 14px 14px rgba(0,0,0,.25))}
+.headrow .series{position:relative}
+.headrow .series svg{position:absolute;inset:0;display:block;width:100%;height:100%;overflow:visible}
+.series .disc{fill:#141416}
+.series .grooves circle{fill:none;stroke:rgba(255,255,255,.07);stroke-width:1.2}
+.series .hole-ring{fill:#3a3a3f}
+.series .hole{fill:var(--yellow)}
+.series text{fill:#fff;font-family:var(--latin);font-weight:800;font-size:25px;font-stretch:125%}
+@media (prefers-reduced-motion:no-preference){
+  .series svg{animation:spin 30s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+}
+.lede{margin:clamp(20px,3vw,32px) 0 0;max-width:34em;font-size:clamp(1rem,1.6vw,1.15rem);line-height:1.85;font-weight:700}
+
+.specs{display:grid;grid-template-columns:repeat(auto-fit,minmax(9rem,1fr));gap:0;margin:clamp(24px,3.5vw,40px) 0 0;
+  border-top:2px solid var(--ink)}
+.specs div{padding:.7rem 1.2rem .2rem 0}
+.specs dt{font-size:.78rem;color:#4a4123;line-height:1.4}
+.specs dd{margin:.15rem 0 0;font-weight:700;line-height:1.5}
+
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:clamp(26px,3.5vw,40px)}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:.6rem 1.35rem;border-radius:999px;font-weight:700;text-decoration:none;line-height:1.3}
+.btn.solid{background:var(--band);color:#fff}
+.btn.solid:hover{background:#000}
+.btn.line{color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.btn.line:hover{background:rgba(0,0,0,.07)}
+
+.hero-shot{margin:clamp(20px,3vw,32px) auto 0;width:min(100%,54rem)}
+.hero-shot img{border-radius:10px;box-shadow:0 1px 2px rgba(0,0,0,.08),0 12px 30px -18px rgba(0,0,0,.35)}
+.cap{font-size:.78rem;color:var(--ink-3);margin-top:.5rem;line-height:1.6}
+
+/* ---------- 共通の節 ---------- */
+section{padding-block:clamp(56px,8vw,96px) 0}
+h2{font-size:clamp(1.45rem,2.6vw,1.9rem);line-height:1.4;margin:0 0 .4em;letter-spacing:.01em}
+.intro{max-width:36em;color:var(--ink-2);margin-bottom:clamp(24px,3vw,36px)}
+
+/* ---------- ページの入り口 ---------- */
+.pages{list-style:none;margin:0;padding:0;background:var(--paper);border-radius:12px;box-shadow:0 0 0 1px var(--rule)}
+.pages li+li{border-top:1px solid var(--rule)}
+.pages a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(16px,3vw,40px);align-items:center;
+  padding:clamp(18px,2.6vw,28px) clamp(18px,3vw,32px);color:inherit;text-decoration:none}
+.pages a:hover{background:#fff}
+.pages a:hover .name{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.2em}
+.pages .name{display:block;font-family:var(--latin),var(--jp);font-weight:800;font-stretch:88%;font-size:clamp(1.3rem,2.4vw,1.7rem);line-height:1.3;color:var(--ink)}
+.pages .name small{font-family:var(--jp);font-weight:700;font-size:.62em;color:var(--ink-3);margin-left:.6em;font-stretch:100%}
+.pages .what{display:block;color:var(--ink-2);margin-top:.35rem;max-width:34em;line-height:1.75}
+.pages .file{display:block;font-size:.76rem;color:var(--ink-3);margin-top:.4rem}
+.pages .thumb{width:clamp(120px,20vw,220px);aspect-ratio:16/10;border-radius:6px;overflow:hidden;box-shadow:0 0 0 1px var(--rule)}
+.pages .thumb img{width:100%;height:100%;object-fit:cover;object-position:left top}
+.pages .thumb.none{display:grid;place-items:center;background:
+  linear-gradient(var(--grid) 1px,transparent 1px) 0 0/12px 12px,
+  linear-gradient(90deg,var(--grid) 1px,transparent 1px) 0 0/12px 12px,var(--plate)}
+.pages .thumb.none svg{width:46%;height:auto;color:var(--ink-3)}
+.pages .primary .name{font-size:clamp(1.6rem,3.2vw,2.2rem)}
+.pages .minor a{padding:12px clamp(18px,3vw,32px);grid-template-columns:1fr}
+.pages .minor .name{font-size:1rem}
+.pages .minor .what{font-size:.82rem;color:var(--ink-3);margin-top:.15rem;line-height:1.6}
+.pages .minor .thumb{display:none}
+.pages .minor{background:#e8efe9;border-radius:0 0 12px 12px;box-shadow:inset 4px 0 0 #5b8a6e}
+.pages .minor a:hover{background:#dde8df}
+.pages .minor .name{color:#2f5a45}
+.pages .minor .name small{color:#5b8a6e}
+.pages .minor .what{color:#5d6a62}
+@media (max-width:620px){
+  .pages a{grid-template-columns:1fr}
+  .pages .thumb{width:100%;order:-1}
+}
+
+/* ---------- 特徴 ---------- */
+.feature{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(24px,4vw,56px);align-items:start}
+.feature + .feature{margin-top:clamp(40px,6vw,72px)}
+.feature.flip .text{order:2}
+.feature h3{font-size:1.2rem;line-height:1.5;margin:-.2em 0 .6em}
+.feature .text h2{margin-top:-.25em}
+.feature .text:has(+ .dim){padding-top:34px} /* 寸法線の分だけ下げて、画像の上端にそろえる */
+.feature .text p{color:var(--ink-2)}
+.feature figure{margin:0}
+.feature figure img{border-radius:10px;box-shadow:0 0 0 1px var(--rule)}
+@media (max-width:760px){.feature{grid-template-columns:1fr}.feature.flip .text{order:0}}
+
+.keys{display:grid;grid-template-columns:repeat(3,1fr);margin:0;padding:0;list-style:none;border-top:2px solid var(--ink)}
+.keys li{padding:.8rem .5rem 0 0}
+.keys b{display:block;font-family:var(--latin);font-weight:800;font-stretch:72%;font-size:clamp(2.8rem,6vw,4.2rem);line-height:1;font-variant-numeric:tabular-nums}
+.keys span{display:block;font-size:.85rem;color:var(--ink-2);margin-top:.4rem;line-height:1.5}
+
+.facts{margin:1rem 0 0;padding:0;list-style:none;color:var(--ink-2)}
+.facts li{padding-left:1.1em;position:relative;line-height:1.75}
+.facts li+li{margin-top:.4em}
+.facts li::before{content:"";position:absolute;left:0;top:.72em;width:.5em;height:.22em;background:var(--band);border-radius:1px}
+
+/* ---------- Lo-Fi / Re-Mix ---------- */
+.cases{display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,3vw,32px)}
+.cases article{background:var(--paper);border-radius:12px;box-shadow:0 0 0 1px var(--rule);overflow:hidden}
+.cases img{width:100%;border-bottom:1px solid var(--rule)}
+.cases .body{padding:clamp(18px,2.5vw,28px)}
+.cases h3{margin:0;font-family:var(--latin);font-weight:850;font-stretch:80%;font-size:clamp(2rem,4vw,2.8rem);line-height:1}
+.cases .lofi h3,.cases .lofi .h{color:var(--lofi)}
+.cases .remix h3,.cases .remix .h{color:var(--remix)}
+.cases .one{margin:.6rem 0 1rem;color:var(--ink-2)}
+.cases dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:.45rem 1.2rem;font-size:.92rem;line-height:1.6}
+.cases dt{color:var(--ink-3)}
+.cases dd{margin:0}
+.cases .h{font-family:var(--latin);font-weight:800;font-stretch:80%;font-size:1.35em;line-height:1}
+.cases .titlerow{display:flex;align-items:center;flex-wrap:wrap;gap:.5rem 1rem}
+.cases .pieces{display:inline-flex;padding:2px;border-radius:999px;background:rgba(0,0,0,.06);box-shadow:inset 0 0 0 1px var(--rule)}
+.cases .pieces[hidden]{display:none}
+.cases .pieces button{border:0;background:transparent;font:inherit;font-size:.8rem;font-weight:700;color:var(--ink-3);padding:.25rem .8rem;min-height:30px;border-radius:999px;cursor:pointer}
+.cases .pieces button[aria-pressed="true"]{background:var(--ink);color:#fff}
+@media (max-width:700px){.cases{grid-template-columns:1fr}}
+/* 2枚のカードで、見出し・説明文・項目の縦位置をそろえる（説明文が1行でも2行でも、高さ以降が同じ位置に並ぶ） */
+@supports (grid-template-rows:subgrid){
+  .cases{row-gap:0}
+  .cases article{display:grid;grid-row:span 4;grid-template-rows:subgrid;row-gap:0}
+  .cases .body{display:contents}
+  .cases .titlerow,.cases .one,.cases dl{margin-inline:clamp(18px,2.5vw,28px)}
+  .cases .titlerow{margin-top:clamp(18px,2.5vw,28px)}
+  .cases dl{margin-bottom:clamp(18px,2.5vw,28px)}
+  @media (max-width:700px){.cases article+article{margin-top:clamp(16px,3vw,32px)}}
+}
+
+/* ---------- 無印のフタ：寸法線つき ---------- */
+.dim{position:relative;padding-top:34px}
+.dim::before{content:"";position:absolute;left:2.9%;right:2.9%;top:14px;border-top:1px solid var(--ink)}
+.dim::after{content:"";position:absolute;left:2.9%;right:2.9%;top:8px;height:12px;border-left:1px solid var(--ink);border-right:1px solid var(--ink)}
+.dim .label{position:absolute;top:0;left:50%;transform:translateX(-50%);background:var(--plate);padding:0 .6em;
+  font-family:var(--latin);font-weight:700;font-stretch:85%;font-size:.95rem;line-height:28px;white-space:nowrap}
+.dim img{border-radius:10px;box-shadow:0 0 0 1px var(--rule)}
+
+/* ---------- 末尾 ---------- */
+footer{margin-top:clamp(64px,9vw,112px);background:var(--band);color:#d9d9db;padding:clamp(36px,5vw,56px) 0 calc(clamp(28px,4vw,44px) + env(safe-area-inset-bottom,0px))}
+footer a{color:#fff}
+footer .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:28px 48px}
+footer h2{font-size:1rem;color:#fff;margin:0 0 .6em}
+footer ul{list-style:none;margin:0;padding:0}
+footer li+li{margin-top:.35em}
+footer p{font-size:.9rem;color:#b9b9bd}
+footer .mark{margin-top:clamp(32px,5vw,48px);padding-top:18px;border-top:1px solid #3b3b40;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;font-size:.82rem;color:#9a9aa0}
+
+/* ---------- 読み込み時に一度だけ：ラバーバンドが掛かる ---------- */
+@media (prefers-reduced-motion:no-preference){
+  .band{animation:snap .7s cubic-bezier(.3,1.6,.5,1) both}
+  .band.l{transform-origin:left center}
+  .band.r{transform-origin:right center}
+  .band.front{animation-delay:.12s}
+  @keyframes snap{0%{transform:scaleX(.35);opacity:0}60%{opacity:1}100%{transform:none;opacity:1}}
+}
+@media (max-width:560px){
+  .band{width:30%}
+  .case{padding:72px 22px 64px}
+  .case h1{font-size:clamp(2.4rem,13vw,3.6rem);margin-right:68px}
+  .headrow{display:block;position:relative}
+  .headrow .series{position:absolute;right:0;top:-2px;width:60px;height:60px}
+  .specs{grid-template-columns:1fr 1fr}
+  .specs div:nth-child(3){grid-column:1 / -1}
+  .btn{width:100%;justify-content:center;text-align:center}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <div class="case">
+      <i class="band back l" aria-hidden="true"></i><i class="band back r" aria-hidden="true"></i>
+      <i class="band front l" aria-hidden="true"></i><i class="band front r" aria-hidden="true"></i>
+
+      <div class="headrow"><div class="headtext"><h1><span class="name"><span>Bare</span><span>Band</span><span>LP</span></span></h1>
+      <p class="lede">ネジを使わず、ラバーバンドで留めるキーボード。</p></div><span class="series"><svg viewBox="0 0 200 200" role="img" aria-label="BLUES" focusable="false"><circle class="disc" cx="100" cy="100" r="100"/><g class="grooves"><circle cx="100" cy="100" r="22"/><circle cx="100" cy="100" r="25"/><circle cx="100" cy="100" r="28"/><circle cx="100" cy="100" r="31"/><circle cx="100" cy="100" r="34"/><circle cx="100" cy="100" r="37"/><circle cx="100" cy="100" r="40"/><circle cx="100" cy="100" r="43"/><circle cx="100" cy="100" r="46"/><circle cx="100" cy="100" r="49"/><circle cx="100" cy="100" r="52"/><circle cx="100" cy="100" r="55"/><circle cx="100" cy="100" r="58"/><circle cx="100" cy="100" r="61"/><circle cx="100" cy="100" r="64"/><circle cx="100" cy="100" r="67"/><circle cx="100" cy="100" r="70"/><circle cx="100" cy="100" r="73"/><circle cx="100" cy="100" r="76"/><circle cx="100" cy="100" r="79"/><circle cx="100" cy="100" r="82"/><circle cx="100" cy="100" r="85"/><circle cx="100" cy="100" r="88"/><circle cx="100" cy="100" r="91"/><circle cx="100" cy="100" r="94"/><circle cx="100" cy="100" r="97"/></g><circle class="hole-ring" cx="100" cy="100" r="9"/><circle class="hole" cx="100" cy="100" r="6"/><defs><path id="ring" d="M100 170 a70 70 0 1 1 0 -140 a70 70 0 1 1 0 140"/></defs><text><textPath href="#ring" startOffset="2.6%" textLength="124" lengthAdjust="spacing">BLUES</textPath><textPath href="#ring" startOffset="35.9%" textLength="124" lengthAdjust="spacing">BLUES</textPath><textPath href="#ring" startOffset="69.2%" textLength="124" lengthAdjust="spacing">BLUES</textPath></text></svg></span></div>
+
+      <dl class="specs">
+        <div><dt>キースイッチ</dt><dd>66〜72</dd></div>
+        <div><dt>対応スイッチ</dt><dd>MX / Choc V2</dd></div>
+        <div><dt>マイコン</dt><dd>BMP BOOST または Pro Micro 互換ボード</dd></div>
+        <div><dt>電源</dt><dd>単 4 電池 1〜2 本、または有線</dd></div>
+        <div><dt>ケース</dt><dd>Re-Mix / Lo-Fi</dd></div>
+      </dl>
+
+      <div class="cta">
+        <a class="btn solid" href="BBLP_BLUES_guide.html">ビルドガイドを読む</a>
+        <a class="btn line" href="BBLP_BLUES_configurator.html">Configurator で組み合わせを試す</a>
+      </div>
+    </div>
+
+    <figure class="hero-shot">
+      <img src="attachment/case_lofi.jpg?v=4" width="1039" height="601" alt="黄色のケースに白いキーキャップを付けた BareBandLP BLUES（Lo-Fi）。四隅を黒いラバーバンドで留めている">
+      <figcaption class="cap">Lo-Fi。画像は Configurator の 3D 表示です。</figcaption>
+    </figure>
+  </div>
+</header>
+
+<main>
+  <section id="pages" aria-labelledby="pages-h">
+    <div class="wrap">
+      <h2 id="pages-h">ページ</h2>
+      <p class="intro">組み立て方はビルドガイドに、構成や必要な部品は Configurator でシミュレーションできます。</p>
+
+      <ul class="pages">
+        <li class="primary">
+          <a href="BBLP_BLUES_guide.html">
+            <span>
+              <span class="name">ビルドガイド</span>
+              <span class="what">構成の選び方、必要な部品、組み立て手順、ファームウェアの書き込み、ケースの組み立てまで。PDF でも保存できます。</span>
+            </span>
+            <span class="thumb"><img src="attachment/exploded_lofi.jpg" alt="" loading="lazy"></span>
+          </a>
+        </li>
+        <li>
+          <a href="BBLP_BLUES_configurator.html">
+            <span>
+              <span class="name">Configurator</span>
+              <span class="what">ケース・スイッチ・キーキャップ・オプションを選ぶと、3D の見本と、必要なパーツの一覧と購入先を表示します。組み立てた後のキーボードテスターもここで行います。</span>
+            </span>
+            <span class="thumb"><img src="attachment/configurator_case.png" alt="" loading="lazy"></span>
+          </a>
+        </li>
+        <li>
+          <a href="BBLP_BLUES_tray.html">
+            <span>
+              <span class="name">トレイ配置シミュレータ</span>
+              <span class="what">寸法を入力して、トレイ内でキーボードとリストレストが干渉しないか確認できます。</span>
+            </span>
+            <span class="thumb"><img src="attachment/tray_screen.png" alt="" loading="lazy"></span>
+          </a>
+        </li>
+        <li class="minor">
+          <a href="BBLP_BLUES_PlateBuilder.html">
+            <span>
+              <span class="name">BareBandLP プレートビルダー<small>設計者向け</small></span>
+              <span class="what">オリジナルの PCB に合わせて、SW プレートとデコレーションプレートの穴の形を変えるためのページです。組み立てるだけなら使いません。</span>
+            </span>
+            <span class="thumb none" aria-hidden="true">
+              <svg viewBox="0 0 120 70" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="112" height="62" rx="5"/><rect x="16" y="16" width="12" height="12" rx="1"/><rect x="32" y="16" width="12" height="12" rx="1"/><rect x="48" y="16" width="12" height="12" rx="1"/><rect x="16" y="32" width="12" height="12" rx="1"/><rect x="32" y="32" width="12" height="12" rx="1"/><circle cx="85" cy="35" r="12"/><rect x="16" y="48" width="44" height="8" rx="1"/></svg>
+            </span>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="features" aria-labelledby="features-h">
+    <div class="wrap">
+      <h2 id="features-h">どんなキーボードか</h2>
+      <p class="intro">自由度の高さとデコレーションの幅が特徴です。<br>キーボードの高さ・ケースカラー・接続方法・キー数を選択可能。PCB は共通です。</p>
+
+      <div class="feature">
+        <div class="text">
+          <h3>ネジのない 3 枚重ねのケース</h3>
+          <p>ボトム、SW プレート、デコレーションプレートを重ね、スリットに通したラバーバンドで留めます。ネジは使いません。</p>
+          <p>デコレーションプレートを外して使用することもできます。ラバーバンドの色を替えるだけでも、雰囲気が大きく変わります。</p>
+        </div>
+        <figure>
+          <img src="attachment/exploded_lofi.jpg" width="1060" height="600" alt="上からデコレーションプレート、SW プレート、PCB、ボトムの順に重なる分解図" loading="lazy">
+        </figure>
+      </div>
+
+      <div class="feature flip">
+        <div class="text">
+          <h3>電池の本数でキーの数が決まる</h3>
+          <p>単 4 電池 1 本から無線接続可能。上部の左右 3 キーは、それぞれ電池ホルダに替えられます。最大 2 本まで搭載可能。</p>
+          <ul class="keys">
+            <li><b>66</b><span>電池 2 本</span></li>
+            <li><b>69</b><span>電池 1 本</span></li>
+            <li><b>72</b><span>有線接続</span></li>
+          </ul>
+        </div>
+        <figure>
+          <img src="attachment/bands_top.jpg" width="1184" height="910" alt="上から見た BareBandLP BLUES。四隅のラバーバンドとスリットの位置、バンドの幅（奥 25mm まで、手前 20mm まで）を示した図" loading="lazy">
+        </figure>
+      </div>
+
+      <div class="feature">
+        <div class="text">
+          <h3>ほかに選べるもの</h3>
+          <ul class="facts">
+            <li>MX 用のホットスワップソケットは実装済。Choc V2 にするキーは、Choc V2 用のソケットをはんだ付けします</li>
+            <li>4 方向スイッチ付きのエンコーダを 1 つまで付けられます</li>
+            <li>マイコンはコンスルーで取り付け。高さ 2.5mm と 6.0mm から選びます</li>
+            <li>有線接続のときだけ、アンダーグロー LED を搭載できます</li>
+            <li>有線＋Re-Mix＋MX スイッチ＋エンコーダなし＋コンスルー対応マイコン なら、はんだ付けなしで組めます</li>
+          </ul>
+        </div>
+        <figure>
+          <img src="attachment/underglow.jpg" width="1364" height="466" alt="スリットのすき間から漏れるアンダーグローの光と、分解表示でボトムを照らす光" loading="lazy">
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="cases" aria-labelledby="cases-h">
+    <div class="wrap">
+      <h2 id="cases-h">2 種類のケース</h2>
+      <p class="intro">使うキースイッチと高さが違います。PCB は共通です。デコレーションプレートはパージできます。</p>
+      <div class="cases">
+        <article class="remix">
+          <img src="attachment/case_remix_choc.jpg?v=4" data-on="attachment/case_remix_choc.jpg?v=4" data-off="attachment/case_remix_2piece.jpg?v=4" data-alt-on="親指キー／アローキーを Choc V2 にして下げた Re-Mix のケース" data-alt-off="デコレーションプレートを外した 2 ピース構成の Re-Mix のケース" width="1039" height="601" alt="親指キー／アローキーを Choc V2 にして下げた Re-Mix のケース" loading="lazy">
+          <div class="body">
+            <div class="titlerow"><h3>Re-Mix</h3><span class="pieces" role="group" aria-label="デコレーションプレートの有無" hidden><button type="button" data-pieces="3" aria-pressed="true">3 ピース</button><button type="button" data-pieces="2" aria-pressed="false">2 ピース</button></span></div>
+            <p class="one">MX スイッチ採用。親指キー／アローキーは、Choc V2 にして下げることもできます。</p>
+            <dl>
+              <dt>高さ</dt><dd><span class="h">16.25</span> mm</dd>
+              <dt>スイッチ</dt><dd>MX（親指キー／アローキーは Choc V2 も可）</dd>
+              <dt>SW プレート</dt><dd>2mm ＋ 3mm の 2 枚</dd>
+              <dt>エンコーダ</dt><dd>RKJXT1F42001</dd>
+            </dl>
+          </div>
+        </article>
+        <article class="lofi">
+          <img src="attachment/case_lofi.jpg?v=4" data-on="attachment/case_lofi.jpg?v=4" data-off="attachment/case_lofi_2piece.jpg?v=4" data-alt-on="Lo-Fi のケース" data-alt-off="デコレーションプレートを外した 2 ピース構成の Lo-Fi のケース" width="1039" height="601" alt="Lo-Fi のケース" loading="lazy">
+          <div class="body">
+            <div class="titlerow"><h3>Lo-Fi</h3><span class="pieces" role="group" aria-label="デコレーションプレートの有無" hidden><button type="button" data-pieces="3" aria-pressed="true">3 ピース</button><button type="button" data-pieces="2" aria-pressed="false">2 ピース</button></span></div>
+            <p class="one">Choc V2 スイッチ採用の薄型。</p>
+            <dl>
+              <dt>高さ</dt><dd><span class="h">11.25</span> mm</dd>
+              <dt>スイッチ</dt><dd>Choc V2</dd>
+              <dt>SW プレート</dt><dd>2mm × 1 枚</dd>
+              <dt>エンコーダ</dt><dd>Ano Rotary Encoder</dd>
+            </dl>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="tray" aria-labelledby="tray-h">
+    <div class="wrap">
+      <div class="feature">
+        <div class="text">
+          <h2 id="tray-h">無印良品のフタに載せる</h2>
+          <p><a href="https://www.amazon.co.jp/dp/B0BLN55W1K?th=1&amp;linkCode=ll2&amp;tag=kirinsha05-22" rel="sponsored noopener">「重なる竹材長方形ボックス」のフタ</a>の横幅に合わせて設計しています。リストレストと一緒に載せれば、フタごと傾けて使えます。</p>
+          <p>配置は <a href="BBLP_BLUES_tray.html">BareBandLP トレイ配置</a> で検討できます。</p>
+          <p class="note" style="font-size:.8rem;color:var(--ink-3);margin:0">フタのリンクは Amazon のアソシエイトリンクです。</p>
+        </div>
+        <figure class="dim">
+          <span class="label">内寸 359 mm</span>
+          <img src="attachment/tray_top.jpg" width="1100" height="785" alt="竹のフタの上に、奥にキーボード、手前にリストレストの空き（359 × 81mm）を置いた配置図" loading="lazy">
+        </figure>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <h2>問い合わせ</h2>
+        <ul>
+          <li><a href="https://forms.gle/7SGxCCjMUWNwYE1DA">お問い合わせフォーム</a></li>
+          <li><a href="https://x.com/kirinsha_keycap">X（@kirinsha_keycap）</a></li>
+        </ul>
+        <p>不具合のご相談はフォームからお送りください。</p>
+      </div>
+      <div>
+        <h2>このページから</h2>
+        <ul>
+          <li><a href="BBLP_BLUES_guide.html">ビルドガイド</a></li>
+          <li><a href="BBLP_BLUES_configurator.html">Configurator</a></li>
+          <li><a href="BBLP_BLUES_tray.html">BareBandLP トレイ配置</a></li>
+          <li><a href="BBLP_BLUES_PlateBuilder.html">BareBandLP プレートビルダー</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="aff" style="margin:28px 0 0;font-size:.8rem">Amazon のアソシエイトとして、キリン舎は適格販売により収入を得ています。このサイトには Amazon などのアフィリエイトリンクが含まれます。</p>
+    <div class="mark"><span>BareBandLP BLUES</span><span>キリン舎 KIRIN-SHA</span></div>
+  </div>
+</footer>
+
+<script>
+/* ケースの図：デコレーションプレートを外した 2 ピースの画像に切り替える（画像がある場合だけ切り替えを出す） */
+(function(){
+  document.querySelectorAll('.cases article').forEach(function(a){
+    var img=a.querySelector('img[data-off]'),box=a.querySelector('.pieces');
+    if(!img||!box)return;
+    var test=new Image();
+    test.onload=function(){ box.hidden=false; };
+    test.src=img.getAttribute('data-off');
+    box.querySelectorAll('button').forEach(function(b){
+      b.addEventListener('click',function(){
+        var off=b.getAttribute('data-pieces')==='2';
+        box.querySelectorAll('button').forEach(function(x){ x.setAttribute('aria-pressed',x===b?'true':'false'); });
+        img.src=img.getAttribute(off?'data-off':'data-on');
+        img.alt=img.getAttribute(off?'data-alt-off':'data-alt-on');
+      });
+    });
+  });
+})();
+</script>
+<script>
+/* レコード盤の直径を、見出しと一行の説明文を合わせた高さにそろえる（スマホ幅では CSS で固定の小さい盤にする） */
+(function(){
+  var row=document.querySelector('.headrow'),text=row&&row.querySelector('.headtext');
+  if(!text)return;
+  function fit(){ row.style.setProperty('--disc', matchMedia('(max-width:560px)').matches ? '' : text.offsetHeight+'px'); }
+  fit(); addEventListener('resize',fit);
+  if(window.ResizeObserver) new ResizeObserver(fit).observe(text);
+  if(document.fonts&&document.fonts.ready) document.fonts.ready.then(fit);
+})();
+</script>
+</body>
+</html>

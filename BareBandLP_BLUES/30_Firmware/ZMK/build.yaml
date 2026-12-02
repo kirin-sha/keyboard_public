@@ -1,0 +1,19 @@
+# GitHub Actions でビルドするファームウェアの一覧
+---
+include:
+  # アルカリ電池用（ZMK Studio でキーマップを編集できる）
+  - board: bmp_boost
+    shield: barebandlp
+    snippet: studio-rpc-usb-uart
+    cmake-args: -DCONFIG_ZMK_STUDIO=y -DCONFIG_ZMK_STUDIO_LOCKING=n
+    artifact-name: barebandlp_bmp_boost
+  # エネループ（ニッケル水素電池）用。電池残量の計算だけが違う
+  - board: bmp_boost
+    shield: barebandlp
+    snippet: studio-rpc-usb-uart
+    cmake-args: -DCONFIG_ZMK_STUDIO=y -DCONFIG_ZMK_STUDIO_LOCKING=n -DCONFIG_ZMK_NON_LIPO_MAX_MV=1300 -DCONFIG_ZMK_NON_LIPO_MIN_MV=1100 -DCONFIG_ZMK_NON_LIPO_LOW_MV=0
+    artifact-name: barebandlp_bmp_boost_eneloop
+  # 設定（ペアリング情報・キーマップ）を消去するファームウェア
+  - board: bmp_boost
+    shield: settings_reset
+    artifact-name: settings_reset_bmp_boost

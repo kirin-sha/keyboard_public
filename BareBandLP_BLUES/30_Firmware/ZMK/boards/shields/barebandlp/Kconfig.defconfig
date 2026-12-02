@@ -1,0 +1,10 @@
+# Copyright (c) 2026 Kirin-sha
+# SPDX-License-Identifier: MIT
+
+if SHIELD_BAREBANDLP
+
+# Bluetooth の機器名（15 文字まで）
+config ZMK_KEYBOARD_NAME
+    default "BareBandLP"
+
+endif
