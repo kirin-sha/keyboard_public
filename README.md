@@ -6,13 +6,13 @@
 
 | フォルダ | 内容 |
 | --- | --- |
-| [`BareBandLP_BLUES/`](https://github.com/kirin-sha/keyboard_public/tree/main/BareBandLP_BLUES) | 自作キーボード「BareBandLP BLUES」の設計データ一式。PCB、プレート、ケース、ファームウェア、ビルドガイドなど |
+| [`BareBandLP_BLUES/`](https://kirin-sha.github.io/keyboard_public/BareBandLP_BLUES/) | 自作キーボード「BareBandLP BLUES」の設計データ一式。PCB、プレート、ケース、ファームウェア、ビルドガイドなど |
 
 ## ライセンス
 
-- Kirin-sha が作成した部分は MIT License です（[`LICENSE`](LICENSE)）。
+- Kirin-sha が作成した部分は MIT License です（[`LICENSE`](https://github.com/kirin-sha/keyboard_public/blob/main/LICENSE)）。
 - QMK 版のファームウェアのソース（`BareBandLP_BLUES/30_Firmware/RP2040`、`BareBandLP_BLUES/30_Firmware/Pro micro`）は GPL-2.0-or-later です。
-- 第三者のデータやソフトウェアは、それぞれのライセンスに従います。MIT でないもの（キースイッチの 3D モデルの CC BY-NC-SA 4.0 など）は [`LICENSE`](LICENSE) に、全体の一覧は [`BareBandLP_BLUES/THIRD_PARTY_NOTICES.md`](BareBandLP_BLUES/THIRD_PARTY_NOTICES.md) にあります。
+- 第三者のデータやソフトウェアは、それぞれのライセンスに従います。MIT でないもの（キースイッチの 3D モデルの CC BY-NC-SA 4.0 など）は [`LICENSE`](https://github.com/kirin-sha/keyboard_public/blob/main/LICENSE) に、全体の一覧は [`BareBandLP_BLUES/THIRD_PARTY_NOTICES.md`](https://github.com/kirin-sha/keyboard_public/blob/main/BareBandLP_BLUES/THIRD_PARTY_NOTICES.md) にあります。
 
 ## 免責事項
 

@@ -59,4 +59,4 @@ KiCad のデータはありません。SolidCraft で直接作っています（
 
 ## ライセンス
 
-- Kirin-sha が作成した部分は MIT License です（[`LICENSE`](../LICENSE)）。
+- Kirin-sha が作成した部分は MIT License です（[`LICENSE`](https://github.com/kirin-sha/keyboard_public/blob/main/BareBandLP_BLUES/LICENSE)）。

@@ -17,7 +17,7 @@ Kirin-sha の自作キーボード BareBandLP BLUES の設計データです。K
 
 ## ライセンス
 
-- Kirin-sha が作成した部分: [MIT License](LICENSE)。ただし、次のフォルダは別のライセンスです。
+- Kirin-sha が作成した部分: [MIT License](https://github.com/kirin-sha/keyboard_public/blob/main/BareBandLP_BLUES/LICENSE)。ただし、次のフォルダは別のライセンスです。
   - `30_Firmware/RP2040`、`30_Firmware/Pro micro`（QMK 版のソース）: GPL-2.0-or-later（QMK に合わせています）。
 - ビルド済みのファームウェア（`.uf2`、`.hex`）: 含まれる第三者のソフトウェア（ZMK、Zephyr、vial-qmk など）のライセンスに従います。
 - キースイッチとホットスワップソケットの 3D モデル（`90_Library/third-party/koktoh/…/keyswitch_model/`）と、それを変換した Configurator の 3D 表示: CC BY-NC-SA 4.0（非営利・継承）
@@ -26,11 +26,11 @@ Kirin-sha の自作キーボード BareBandLP BLUES の設計データです。K
 - PCB データに埋め込まれた KiCad 標準ライブラリのフットプリント: CC BY-SA 4.0（KiCad ライブラリの例外条項つき）
 - そのほかの第三者データ: 各ライセンス（MIT など）
 
-詳細は [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) を参照してください。
+詳細は [THIRD_PARTY_NOTICES.md](https://github.com/kirin-sha/keyboard_public/blob/main/BareBandLP_BLUES/THIRD_PARTY_NOTICES.md) を参照してください。
 
 ## 免責事項
 
-免責事項は、[リポジトリ直下の README](../README.md#免責事項) を参照してください。
+免責事項は、[リポジトリ直下の README](https://github.com/kirin-sha/keyboard_public/blob/main/README.md#免責事項) を参照してください。
 
 ## ☕ 寄付・支援
 

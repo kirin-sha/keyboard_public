@@ -309,7 +309,7 @@ BareBandLP BLUES はケース、マイコン、エンコーダなどを組み合
 
 購入先と参考価格は、[Configurator](BBLP_BLUES_configurator.html) の「パーツ一覧」タブの「購入先」に、選んだ構成の部品だけをまとめて表示しています。
 
-部品の一覧（購入先・アフィリエイトリンクを含む）は、[parts.csv](parts.csv) でも公開しています。
+部品の一覧（購入先・アフィリエイトリンクを含む）は、[parts.csv](https://github.com/kirin-sha/keyboard_public/blob/main/BareBandLP_BLUES/00_Document/parts.csv) でも公開しています。
 
 ### ケース
 

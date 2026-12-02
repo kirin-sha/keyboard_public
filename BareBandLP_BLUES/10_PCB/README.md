@@ -59,5 +59,5 @@ python3 sw_positions.py BBLP_BLUES_PCB.kicad_pcb production/positions.csv produc
 
 ## ライセンス
 
-- Kirin-sha が作成した部分は MIT License です（[`LICENSE`](../LICENSE)）。
-- PCB が使っている第三者のフットプリントなどは、[`90_Library/README.md`](https://github.com/kirin-sha/keyboard_public/tree/main/BareBandLP_BLUES/90_Library) と [`THIRD_PARTY_NOTICES.md`](../THIRD_PARTY_NOTICES.md) を見てください。
+- Kirin-sha が作成した部分は MIT License です（[`LICENSE`](https://github.com/kirin-sha/keyboard_public/blob/main/BareBandLP_BLUES/LICENSE)）。
+- PCB が使っている第三者のフットプリントなどは、[`90_Library/README.md`](https://github.com/kirin-sha/keyboard_public/tree/main/BareBandLP_BLUES/90_Library) と [`THIRD_PARTY_NOTICES.md`](https://github.com/kirin-sha/keyboard_public/blob/main/BareBandLP_BLUES/THIRD_PARTY_NOTICES.md) を見てください。
