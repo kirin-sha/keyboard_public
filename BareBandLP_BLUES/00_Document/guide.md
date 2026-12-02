@@ -13,7 +13,7 @@ footer: BareBandLP BLUES ビルドガイド · キリン舎 KIRIN-SHA
 date modified: 金曜日, 11月 27日 2026, 11:30:30 午後
 ---
 
-> [!photo] BareBandLP BLUES の写真を使用したアイキャッチ
+> [!photo] 左下が Lo-Fi、右上が Re-Mix。
 > ![BareBandLP BLUES の実機。左下が Lo-Fi、右上が Re-Mix](attachment/eyecatch.jpg)
 
 > [!note] アフィリエイトリンクについて
