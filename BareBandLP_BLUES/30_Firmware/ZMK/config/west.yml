@@ -17,8 +17,9 @@ manifest:
       revision: master
       import: west.yml
     # ZMK Dynamic Keymapper（ブラウザーからキーマップ・コンボ・マクロを編集する）
+    # 2026-12-01 以降の版は ZMK main（Zephyr 4.1）でビルドできないため、その前の版に固定している
     - name: zmk-dynamic-keymapper
       remote: alektor-diy
-      revision: main
+      revision: 1f3720ee5d84405765277cc12bfb824021f97784
   self:
     path: config

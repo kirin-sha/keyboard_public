@@ -3,7 +3,7 @@
         "version": 2,
         "device_info": {
             "vid": "0xFEED",
-            "pid": "0x00E4",
+            "pid": "0x0101",
             "name": "BareBandLP",
             "manufacture": "Kirin-sha"
         },

@@ -6,7 +6,7 @@
     "url": "",
     "usb": {
         "device_version": "1.0.0",
-        "pid": "0x07B3",
+        "pid": "0x0103",
         "vid": "0xFEED"
     },
     "build": {

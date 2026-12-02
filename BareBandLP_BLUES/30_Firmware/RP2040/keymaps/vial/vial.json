@@ -1,7 +1,7 @@
 {
     "name": "BareBandLP",
     "vendorId": "0xFEED",
-    "productId": "0x07B4",
+    "productId": "0x0104",
     "matrix": {
         "rows": 12,
         "cols": 8
