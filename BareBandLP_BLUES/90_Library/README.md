@@ -82,5 +82,5 @@ Kirin-sha が SolidCraft で作った、部品の簡略 3D モデルです（STE
 
 ## ライセンス
 
-- Kirin-sha が作成した部分は MIT License です（[`LICENSE`](https://github.com/kirin-sha/keyboard_public/blob/main/BareBandLP_BLUES/LICENSE)）。
-- 第三者のデータは、上の表のライセンスに従います。ライセンス全文は各フォルダに入れています。まとめは、[`THIRD_PARTY_NOTICES.md`](https://github.com/kirin-sha/keyboard_public/blob/main/BareBandLP_BLUES/THIRD_PARTY_NOTICES.md) を見てください。
+- Kirin-sha が作成した部分は MIT License です（[`LICENSE`](../LICENSE)）。
+- 第三者のデータは、上の表のライセンスに従います。ライセンス全文は各フォルダに入れています。まとめは、[`THIRD_PARTY_NOTICES.md`](../THIRD_PARTY_NOTICES.md) を見てください。

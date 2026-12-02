@@ -63,4 +63,4 @@ ZMK Firmware の設定一式と、ビルド済みの uf2 です。
 - `ZMK` の設定は MIT です。ビルドした uf2 には ZMK、Zephyr などが含まれ、それぞれのライセンスに従います。
 - `LICENSES/` に、ライセンス本文があります。
 
-そのほかは、[`BareBandLP_BLUES` の README](https://github.com/kirin-sha/keyboard_public/blob/main/BareBandLP_BLUES/README.md#ライセンス) と [`THIRD_PARTY_NOTICES.md`](https://github.com/kirin-sha/keyboard_public/blob/main/BareBandLP_BLUES/THIRD_PARTY_NOTICES.md) を見てください。
+そのほかは、[`BareBandLP_BLUES` の README](../README.md#ライセンス) と [`THIRD_PARTY_NOTICES.md`](../THIRD_PARTY_NOTICES.md) を見てください。
