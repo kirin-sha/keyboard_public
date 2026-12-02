@@ -6,7 +6,7 @@
 
 | フォルダ | 内容 |
 | --- | --- |
-| [`BareBandLP_BLUES/`](BareBandLP_BLUES/) | 自作キーボード「BareBandLP BLUES」の設計データ一式。PCB、プレート、ケース、ファームウェア、ビルドガイドなど |
+| [`BareBandLP_BLUES/`](https://github.com/kirin-sha/keyboard_public/tree/main/BareBandLP_BLUES) | 自作キーボード「BareBandLP BLUES」の設計データ一式。PCB、プレート、ケース、ファームウェア、ビルドガイドなど |
 
 ## ライセンス
 

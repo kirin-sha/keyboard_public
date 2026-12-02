@@ -7,13 +7,13 @@ Kirin-sha の自作キーボード BareBandLP BLUES の設計データです。K
 
 | フォルダ | 内容 |
 | --- | --- |
-| [`00_Document`](00_Document/README.md) | 紹介ページ、ビルドガイド、シミュレータなどのページ |
-| [`10_PCB`](10_PCB/README.md) | メイン PCB（回路図・PCB）。製造データは `production/` |
-| [`20_Case`](20_Case/README.md) | ケース。ボトム、SW プレート、デコレーションプレート、パッチプレートの KiCad / SolidCraft / STEP ファイル |
-| [`30_Firmware`](30_Firmware/README.md) | ファームウェア（BMP BOOST / ZMK / Pro micro / RP2040） |
-| [`90_Library`](90_Library/README.md) | フットプリント、シンボル、3D モデル |
+| [`00_Document`](https://github.com/kirin-sha/keyboard_public/tree/main/BareBandLP_BLUES/00_Document) | 紹介ページ、ビルドガイド、シミュレータなどのページ |
+| [`10_PCB`](https://github.com/kirin-sha/keyboard_public/tree/main/BareBandLP_BLUES/10_PCB) | メイン PCB（回路図・PCB）。製造データは `production/` |
+| [`20_Case`](https://github.com/kirin-sha/keyboard_public/tree/main/BareBandLP_BLUES/20_Case) | ケース。ボトム、SW プレート、デコレーションプレート、パッチプレートの KiCad / SolidCraft / STEP ファイル |
+| [`30_Firmware`](https://github.com/kirin-sha/keyboard_public/tree/main/BareBandLP_BLUES/30_Firmware) | ファームウェア（BMP BOOST / ZMK / Pro micro / RP2040） |
+| [`90_Library`](https://github.com/kirin-sha/keyboard_public/tree/main/BareBandLP_BLUES/90_Library) | フットプリント、シンボル、3D モデル |
 
-使っている部品のライブラリと 3D モデルは、KiCad に付属する標準ライブラリを除き、すべてこのリポジトリに入っています。KiCad 10 をインストールすれば、追加で入手するものはありません。参照のしかたは [`90_Library`](90_Library/README.md) を見てください。
+使っている部品のライブラリと 3D モデルは、KiCad に付属する標準ライブラリを除き、すべてこのリポジトリに入っています。KiCad 10 をインストールすれば、追加で入手するものはありません。参照のしかたは [`90_Library`](https://github.com/kirin-sha/keyboard_public/tree/main/BareBandLP_BLUES/90_Library) を見てください。
 
 ## ライセンス
 
