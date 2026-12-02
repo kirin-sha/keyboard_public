@@ -7,9 +7,9 @@
 <meta name="description" content="キリン舎が設計したキーボード、またはデータを公開中のキーボードの索引です。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Archivo:wght@800&display=swap">
 <style>
-/* キリン舎 自作キーボードの索引。方眼の地は BareBandLP BLUES の各ページと共通。機体のデザイン（黄色・ラバーバンド）には寄せない。
+/* キリン舎 自作キーボードの索引。方眼の地は BareBandLP BLUES の各ページと共通。機体のデザイン（黄色・ラバーバンド）には寄せない。遊び心はキーキャップ（見出しとリンク）で出す。
    機体が増えたら、<section class="kb"> を 1 つ複製して増やす */
 :root{
   color-scheme:light;
@@ -20,17 +20,18 @@
   --ink-2:#5b5d63;
   --rule:#deded9;
   --link:#2a55c5;
+  --keytop:#ffffff;--keyside:#c9c9c4;
   --jp:"BIZ UDPGothic","Hiragino Sans","Yu Gothic",Meiryo,sans-serif;
 }
 @media (prefers-color-scheme:dark){
   :root:not([data-theme="light"]){
     color-scheme:dark;
-    --bg:#17181a;--grid:#1f2023;--paper:#202225;--ink:#e8e8e6;--ink-2:#a3a5ab;--rule:#3a3c41;--link:#8fb0ff;
+    --bg:#17181a;--grid:#1f2023;--paper:#202225;--ink:#e8e8e6;--ink-2:#a3a5ab;--rule:#3a3c41;--link:#8fb0ff;--keytop:#34373c;--keyside:#0f1012;
   }
 }
 :root[data-theme="dark"]{
   color-scheme:dark;
-  --bg:#17181a;--grid:#1f2023;--paper:#202225;--ink:#e8e8e6;--ink-2:#a3a5ab;--rule:#3a3c41;--link:#8fb0ff;
+  --bg:#17181a;--grid:#1f2023;--paper:#202225;--ink:#e8e8e6;--ink-2:#a3a5ab;--rule:#3a3c41;--link:#8fb0ff;--keytop:#34373c;--keyside:#0f1012;
 }
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
@@ -49,7 +50,11 @@ header.wrap{position:relative;padding-block:clamp(40px,9vw,80px) clamp(20px,4vw,
 .panel{max-width:42rem;margin:0 auto;background:var(--paper);border-radius:12px;box-shadow:0 1px 2px rgba(0,0,0,.08),0 12px 30px -20px rgba(0,0,0,.35);padding:0 clamp(18px,4vw,32px) clamp(4px,1vw,8px)}
 .panel-gap{padding-inline:max(16px,env(safe-area-inset-left,0px));padding-bottom:clamp(32px,6vw,64px)}
 .brand{margin:0 0 .4rem;font-size:.85rem;color:var(--ink-2);letter-spacing:.06em}
-h1{margin:0;font-size:clamp(1.5rem,4.6vw,2rem);line-height:1.4;font-weight:700;text-wrap:balance}
+h1{margin:.6rem 0 0;display:flex;flex-wrap:wrap;gap:8px 18px}
+/* 見出しをキーキャップで組む */
+.g{display:flex;gap:6px}
+.k{--s:clamp(24px,5.2vw,40px);min-width:var(--s);height:var(--s);padding:0 .3em;display:inline-grid;place-items:center;border-radius:9px;background:var(--keytop);color:var(--ink);font-weight:700;font-size:clamp(.9rem,3vw,1.25rem);line-height:1;box-shadow:0 0 0 1px var(--keyside),0 4px 0 var(--keyside),0 7px 8px -3px rgba(0,0,0,.25);transition:transform .08s,box-shadow .08s}
+.k:hover{transform:translateY(3px);box-shadow:0 0 0 1px var(--keyside),0 1px 0 var(--keyside),0 2px 3px -1px rgba(0,0,0,.25)}
 
 .lede{margin:1rem 0 0;font-weight:700}
 .lede2{margin:.6rem 0 0;color:var(--ink-2);font-size:.94rem}
@@ -57,15 +62,19 @@ h1{margin:0;font-size:clamp(1.5rem,4.6vw,2rem);line-height:1.4;font-weight:700;t
 /* 索引 */
 .kb:first-child{border-top:0}
 .kb{padding-block:1.4rem;border-top:1px solid var(--rule)}
-.kb h2{margin:0 0 .4rem;font-size:1.1rem;line-height:1.5;font-weight:700}
+.kb h2{margin:0 0 .2rem;font:800 1.7rem/1.3 Archivo,"BIZ UDPGothic",sans-serif}
 .kb .tag{margin:0 0 .5rem;color:var(--ink-2);font-size:.94rem}
 .chips{list-style:none;margin:0 0 .8rem;padding:0;display:flex;flex-wrap:wrap;gap:.4rem}
 .chips li{font-size:.78rem;line-height:1.6;padding:.05rem .6rem;border:1px solid var(--rule);border-radius:999px;color:var(--ink-2)}
-.tree,.tree ul{list-style:none;margin:0;padding:0}
-.tree ul{margin-left:.45rem;padding-left:1.1rem;border-left:1px solid var(--rule)}
-.tree li{padding:.1rem 0}
-.tree .folder{color:var(--ink-2)}
-.tree .what{margin-left:.7em;color:var(--ink-2);font-size:.84rem}
+.sec{margin:1.2rem 0 .5rem;font-size:.8rem;color:var(--ink-2);letter-spacing:.08em}
+/* リンクもキーキャップ。マウスを乗せると押したように沈む */
+.caps{display:grid;grid-template-columns:repeat(auto-fill,minmax(10.5rem,1fr));gap:12px;margin:0 0 .3rem}
+.cap{display:block;text-decoration:none;color:var(--ink);background:var(--keytop);border-radius:11px;padding:.7rem .9rem .8rem;box-shadow:0 0 0 1px var(--keyside),0 5px 0 var(--keyside),0 9px 10px -4px rgba(0,0,0,.25);transition:transform .08s,box-shadow .08s}
+.cap:hover,.cap:focus-visible{transform:translateY(4px);box-shadow:0 0 0 1px var(--keyside),0 1px 0 var(--keyside),0 2px 3px -1px rgba(0,0,0,.25)}
+.cap:focus-visible{outline:3px solid var(--link);outline-offset:3px}
+.cap b{display:block;font-size:1rem;line-height:1.5}
+.cap span{display:block;margin-top:.1rem;font-size:.78rem;line-height:1.5;color:var(--ink-2)}
+@media (prefers-reduced-motion:reduce){.cap,.k{transition:none}}
 
 /* ライセンスなど */
 .info section{padding-block:1.4rem;border-top:1px solid var(--rule)}
@@ -81,7 +90,7 @@ h1{margin:0;font-size:clamp(1.5rem,4.6vw,2rem);line-height:1.4;font-weight:700;t
 <header class="wrap">
   <button class="theme" id="theme" type="button" data-to="dark">🌙 ダーク</button>
   <p class="brand">キリン舎 / Kirin-sha</p>
-  <h1>オープンソースのキーボード</h1>
+  <h1 aria-label="オープンソースのキーボード"><span class="g" aria-hidden="true"><span class="k">オ</span><span class="k">ー</span><span class="k">プ</span><span class="k">ン</span><span class="k">ソ</span><span class="k">ー</span><span class="k">ス</span><span class="k">の</span></span><span class="g" aria-hidden="true"><span class="k">キ</span><span class="k">ー</span><span class="k">ボ</span><span class="k">ー</span><span class="k">ド</span></span></h1>
   <p class="lede">設計もデータも、全部公開しています。ライセンスの範囲で、自由に使って、作って、改造してください。</p>
   <p class="lede2">PCB・ケース・ファームウェア・ライブラリなどの設計データ、ライセンスの全文、ファイルの一覧は、<a href="https://github.com/kirin-sha/keyboard_public">GitHub のリポジトリ</a>で見てください。</p>
 </header>
@@ -93,17 +102,16 @@ h1{margin:0;font-size:clamp(1.5rem,4.6vw,2rem);line-height:1.4;font-weight:700;t
     <h2>BareBandLP_BLUES</h2>
     <p class="tag">ネジを使わず、ラバーバンドで留める自作キーボード</p>
     <ul class="chips"><li>MX</li><li>Choc V2</li><li>ロータリーエンコーダ</li><li>4 方向スイッチ</li><li>ラバーバンドマウント</li></ul>
-    <ul class="tree">
-      <li><a href="BareBandLP_BLUES/00_Document/BBLP_BLUES_index.html">紹介ページ</a><span class="what">特徴と、2 種類のケース</span></li>
-      <li><a href="BareBandLP_BLUES/00_Document/BBLP_BLUES_guide.html">ビルドガイド</a><span class="what">部品の準備から動作確認まで</span></li>
-      <li><span class="folder">ツール</span>
-        <ul>
-          <li><a href="BareBandLP_BLUES/00_Document/BBLP_BLUES_configurator.html">Configurator</a><span class="what">組み合わせを 3D で確かめて、パーツ一覧を出す</span></li>
-          <li><a href="BareBandLP_BLUES/00_Document/BBLP_BLUES_tray.html">配置シミュレータ</a><span class="what">キーボード・アクセサリの置き方を確かめる</span></li>
-          <li><a href="BareBandLP_BLUES/00_Document/BBLP_BLUES_PlateBuilder.html">プレートビルダー</a><span class="what">プレートの穴の形を加工する（テスト中）</span></li>
-        </ul>
-      </li>
-    </ul>
+    <div class="caps">
+      <a class="cap" href="BareBandLP_BLUES/00_Document/BBLP_BLUES_index.html"><b>紹介ページ</b><span>特徴と、2 種類のケース</span></a>
+      <a class="cap" href="BareBandLP_BLUES/00_Document/BBLP_BLUES_guide.html"><b>ビルドガイド</b><span>部品の準備から動作確認まで</span></a>
+    </div>
+    <p class="sec">ツール</p>
+    <div class="caps">
+      <a class="cap" href="BareBandLP_BLUES/00_Document/BBLP_BLUES_configurator.html"><b>Configurator</b><span>組み合わせを 3D で確かめて、パーツ一覧を出す</span></a>
+      <a class="cap" href="BareBandLP_BLUES/00_Document/BBLP_BLUES_tray.html"><b>配置シミュレータ</b><span>キーボード・アクセサリの置き方を確かめる</span></a>
+      <a class="cap" href="BareBandLP_BLUES/00_Document/BBLP_BLUES_PlateBuilder.html"><b>プレートビルダー</b><span>プレートの穴の形を加工する（テスト中）</span></a>
+    </div>
   </section>
 </main>
 
