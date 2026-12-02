@@ -65,6 +65,7 @@ h1{margin:0;font-size:clamp(1.5rem,4.6vw,2rem);line-height:1.4;font-weight:700;t
 .tree ul{margin-left:.45rem;padding-left:1.1rem;border-left:1px solid var(--rule)}
 .tree li{padding:.1rem 0}
 .tree .folder{color:var(--ink-2)}
+.tree .what{margin-left:.7em;color:var(--ink-2);font-size:.84rem}
 
 /* ライセンスなど */
 .info section{padding-block:1.4rem;border-top:1px solid var(--rule)}
@@ -79,7 +80,7 @@ h1{margin:0;font-size:clamp(1.5rem,4.6vw,2rem);line-height:1.4;font-weight:700;t
 <body>
 <header class="wrap">
   <button class="theme" id="theme" type="button" data-to="dark">🌙 ダーク</button>
-  <p class="brand">Open Source Keyboards</p>
+  <p class="brand">キリン舎 / Kirin-sha</p>
   <h1>オープンソースのキーボード</h1>
   <p class="lede">設計もデータも、全部公開しています。ライセンスの範囲で、自由に使って、作って、改造してください。</p>
   <p class="lede2">PCB・ケース・ファームウェア・ライブラリなどの設計データ、ライセンスの全文、ファイルの一覧は、<a href="https://github.com/kirin-sha/keyboard_public">GitHub のリポジトリ</a>で見てください。</p>
@@ -91,15 +92,15 @@ h1{margin:0;font-size:clamp(1.5rem,4.6vw,2rem);line-height:1.4;font-weight:700;t
   <section class="kb">
     <h2>BareBandLP_BLUES</h2>
     <p class="tag">ネジを使わず、ラバーバンドで留める自作キーボード</p>
-    <ul class="chips"><li>PCB</li><li>ケース</li><li>ファームウェア</li><li>ビルドガイド</li></ul>
+    <ul class="chips"><li>MX</li><li>Choc V2</li><li>ロータリーエンコーダ</li><li>4 方向スイッチ</li><li>ラバーバンドマウント</li></ul>
     <ul class="tree">
-      <li><a href="BareBandLP_BLUES/00_Document/BBLP_BLUES_index.html">紹介ページ</a></li>
-      <li><a href="BareBandLP_BLUES/00_Document/BBLP_BLUES_guide.html">ビルドガイド</a></li>
+      <li><a href="BareBandLP_BLUES/00_Document/BBLP_BLUES_index.html">紹介ページ</a><span class="what">特徴と、2 種類のケース</span></li>
+      <li><a href="BareBandLP_BLUES/00_Document/BBLP_BLUES_guide.html">ビルドガイド</a><span class="what">部品の準備から動作確認まで</span></li>
       <li><span class="folder">ツール</span>
         <ul>
-          <li><a href="BareBandLP_BLUES/00_Document/BBLP_BLUES_configurator.html">Configurator</a></li>
-          <li><a href="BareBandLP_BLUES/00_Document/BBLP_BLUES_tray.html">トレイ配置</a></li>
-          <li><a href="BareBandLP_BLUES/00_Document/BBLP_BLUES_PlateBuilder.html">プレートビルダー</a></li>
+          <li><a href="BareBandLP_BLUES/00_Document/BBLP_BLUES_configurator.html">Configurator</a><span class="what">組み合わせを 3D で確かめて、パーツ一覧を出す</span></li>
+          <li><a href="BareBandLP_BLUES/00_Document/BBLP_BLUES_tray.html">配置シミュレータ</a><span class="what">キーボード・アクセサリの置き方を確かめる</span></li>
+          <li><a href="BareBandLP_BLUES/00_Document/BBLP_BLUES_PlateBuilder.html">プレートビルダー</a><span class="what">プレートの穴の形を加工する（テスト中）</span></li>
         </ul>
       </li>
     </ul>

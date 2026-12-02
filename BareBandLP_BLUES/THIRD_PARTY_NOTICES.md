@@ -59,7 +59,7 @@ QMK 版（Pro Micro 互換ボード用）のファームウェアは、GPL に�
 
 | ライブラリ | 使っているページ | 作者 | ライセンス |
 | --- | --- | --- | --- |
-| [three.js](https://github.com/mrdoob/three.js) 0.160.0 | Configurator、トレイ配置 | three.js authors | MIT |
+| [three.js](https://github.com/mrdoob/three.js) 0.160.0 | Configurator、配置シミュレータ | three.js authors | MIT |
 | [markdown-it](https://github.com/markdown-it/markdown-it) 13.0.2 | ビルドガイド | Vitaly Puzrin, Alex Kocharin | MIT |
 | [minitype](https://www.npmjs.com/package/@minitype/minitype) 0.1.7 | ビルドガイドの「PDF をダウンロード」 | minitype の作者 | PolyForm Noncommercial License 1.0.0 |
 

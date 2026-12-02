@@ -982,19 +982,19 @@ Vial 対応のファームウェアは、Vial（[[#Vial|使えるツール]]）�
 
 > [!photo] フタに載せた使用イメージ
 > ![無印良品のフタに載せた使用イメージ](attachment/tray_persp.jpg)
-> 画像：BareBandLP トレイ配置
+> 画像：BareBandLP 配置シミュレータ
 
 > [!photo] フタの上の配置と寸法
 > ![フタの上の配置](attachment/tray_top.jpg)
-> 画像：BareBandLP トレイ配置
+> 画像：BareBandLP 配置シミュレータ
 
 [重なる竹材長方形ボックス フタ（Amazon）](https://www.amazon.co.jp/dp/B0BLN55W1K?th=1&linkCode=ll2&tag=kirinsha05-22) にリストレストと一緒に載せ、トレイ（フタ）ごと傾斜をつけて使用することを想定しています。
 
-[BareBandLP トレイ配置](BBLP_BLUES_tray.html) で、フタの内寸を入れて、キーボードとリストレストなどの置き方を確かめられます。リストレストは STEP ファイルを読み込むか、四角形・円柱で寸法を入れて置けます。
+[BareBandLP 配置シミュレータ](BBLP_BLUES_tray.html) で、フタの内寸を入れて、キーボードとリストレストなどの置き方を確かめられます。リストレストは STEP ファイルを読み込むか、四角形・円柱で寸法を入れて置けます。
 
-> [!photo] トレイ配置の画面
-> ![BareBandLP トレイ配置の画面](attachment/tray_screen.png)
-> 画像：BareBandLP トレイ配置
+> [!photo] 配置シミュレータの画面
+> ![BareBandLP 配置シミュレータの画面](attachment/tray_screen.png)
+> 画像：BareBandLP 配置シミュレータ
 
 ## リストレストの選び方
 
