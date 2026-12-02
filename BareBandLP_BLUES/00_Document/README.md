@@ -8,11 +8,11 @@ BareBandLP BLUES の紹介ページ、ビルドガイド、ツールのページ
 
 | ファイル | 内容 |
 | --- | --- |
-| [`BBLP_BLUES_index.html`](BBLP_BLUES_index.html) | キーボードの特徴・紹介 |
-| [`BBLP_BLUES_guide.html`](BBLP_BLUES_guide.html) | ビルドガイド（閲覧・印刷用） |
-| [`BBLP_BLUES_configurator.html`](BBLP_BLUES_configurator.html) | シミュレータ。ケース構成ほか |
-| [`BBLP_BLUES_tray.html`](BBLP_BLUES_tray.html) | シミュレータ。キーボードやアクセサリの配置 |
-| [`BBLP_BLUES_PlateBuilder.html`](BBLP_BLUES_PlateBuilder.html) | プレートビルダー（テスト中） |
+| [`BBLP_BLUES_index.html`](https://kirin-sha.github.io/keyboard_public/BareBandLP_BLUES/00_Document/BBLP_BLUES_index.html) | キーボードの特徴・紹介 |
+| [`BBLP_BLUES_guide.html`](https://kirin-sha.github.io/keyboard_public/BareBandLP_BLUES/00_Document/BBLP_BLUES_guide.html) | ビルドガイド（閲覧・印刷用） |
+| [`BBLP_BLUES_configurator.html`](https://kirin-sha.github.io/keyboard_public/BareBandLP_BLUES/00_Document/BBLP_BLUES_configurator.html) | シミュレータ。ケース構成ほか |
+| [`BBLP_BLUES_tray.html`](https://kirin-sha.github.io/keyboard_public/BareBandLP_BLUES/00_Document/BBLP_BLUES_tray.html) | 配置シミュレータ。キーボード・アクセサリの置き方を確かめる |
+| [`BBLP_BLUES_PlateBuilder.html`](https://kirin-sha.github.io/keyboard_public/BareBandLP_BLUES/00_Document/BBLP_BLUES_PlateBuilder.html) | プレートビルダー（テスト中） |
 
 ### そのほかのファイル
 

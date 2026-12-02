@@ -1,7 +1,7 @@
 # BareBandLP BLUES
 
 Kirin-sha の自作キーボード BareBandLP BLUES の設計データです。KiCad 10 で作成しています。
-キーボードの紹介は [`BBLP_BLUES_index.html`](00_Document/BBLP_BLUES_index.html)、組み立て方は [`BBLP_BLUES_guide.html`](00_Document/BBLP_BLUES_guide.html)（ビルドガイド）を見てください。
+キーボードの紹介は [`BBLP_BLUES_index.html`](https://kirin-sha.github.io/keyboard_public/BareBandLP_BLUES/00_Document/BBLP_BLUES_index.html)、組み立て方は [`BBLP_BLUES_guide.html`](https://kirin-sha.github.io/keyboard_public/BareBandLP_BLUES/00_Document/BBLP_BLUES_guide.html)（ビルドガイド）を見てください。
 
 ## 中身
 
