@@ -1,3 +1,4 @@
+
 ---
 title: BareBandLP BLUES ビルドガイド
 heading: BareBandLP ==BLUES==

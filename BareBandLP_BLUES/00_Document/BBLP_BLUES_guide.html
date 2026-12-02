@@ -288,7 +288,7 @@ try{ var t = localStorage.getItem('bblp-guide-theme'); if(t === 'light' || t ===
   // ---- フロントマター（簡易 YAML） ----
   function parseFrontmatter(src){
     var meta = {specs:[]};
-    var m = src.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n?/);
+    var m = src.match(/^\s*---\r?\n([\s\S]*?)\r?\n---\r?\n?/);
     if(!m) return {meta:meta, body:src};
     var cur = null;
     m[1].split(/\r?\n/).forEach(function(line){
