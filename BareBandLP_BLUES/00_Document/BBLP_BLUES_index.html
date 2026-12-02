@@ -476,5 +476,18 @@ footer .mark{margin-top:clamp(32px,5vw,48px);padding-top:18px;border-top:1px sol
   if(document.fonts&&document.fonts.ready) document.fonts.ready.then(fit);
 })();
 </script>
+<style id="sitefoot-css">
+/* サイト共通フッター（全 HTML ページ共通。ページどうしを行き来するためのもの） */
+.sitefoot{flex:none;box-sizing:border-box;width:100%;margin:0;padding:14px max(16px,env(safe-area-inset-right,0px)) calc(14px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));border-top:1px solid color-mix(in srgb,currentColor 16%,transparent);font:400 12.5px/1.7 "BIZ UDPGothic","Hiragino Sans","Yu Gothic",Meiryo,sans-serif;color:inherit;opacity:.88;text-align:left}
+.sitefoot .sf-in{max-width:72rem;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:2px 18px}
+.sitefoot .sf-t{font-weight:700;margin-right:4px}
+.sitefoot ul{display:flex;flex-wrap:wrap;gap:0 14px;list-style:none;margin:0;padding:0}
+.sitefoot a{color:inherit;text-decoration:underline;text-underline-offset:.2em;text-decoration-thickness:1px}
+.sitefoot a[aria-current="page"]{text-decoration:none;font-weight:700}
+.sitefoot a:focus-visible{outline:2px solid currentColor;outline-offset:2px;border-radius:2px}
+.sitefoot .sf-gh{margin-left:auto}
+@media (max-width:640px){.sitefoot .sf-gh{margin-left:0}}
+</style>
+<nav class="sitefoot" aria-label="サイト内の移動"><div class="sf-in"><a class="sf-t" href="../../">キリン舎 / Kirin-sha</a><ul><li>BareBandLP BLUES:</li><li><a href="BBLP_BLUES_index.html" aria-current="page">紹介ページ</a></li><li><a href="BBLP_BLUES_guide.html">ビルドガイド</a></li><li><a href="BBLP_BLUES_configurator.html">Configurator</a></li><li><a href="BBLP_BLUES_tray.html">配置シミュレータ</a></li><li><a href="BBLP_BLUES_PlateBuilder.html">プレートビルダー</a></li></ul><a class="sf-gh" href="https://github.com/kirin-sha/keyboard_public">GitHub のリポジトリ</a></div></nav>
 </body>
 </html>
