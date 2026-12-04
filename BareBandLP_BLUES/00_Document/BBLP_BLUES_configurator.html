@@ -255,6 +255,9 @@ aside > section:last-of-type { border-bottom: 0; }
 /* ---- v2: case rows = label | finish | gloss ; colour chips below, custom colour last ---- */
 .row.case { grid-template-columns: 112px minmax(0, 1fr) auto; }
 .app { grid-template-columns: minmax(0, 1fr) 380px; }
+.opt.wide { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+.opt.wide .seg { display: flex; width: 100%; justify-self: stretch; }
+.opt.wide .seg button { flex: 1 1 0; min-width: 0; white-space: normal; text-align: center; }
 .row.case .seg button { padding: 4px 7px; font-size: 11.5px; }
 .row.case select { min-width: 0; }
 .band { grid-template-columns: 112px auto minmax(0, 1fr); }
@@ -603,9 +606,12 @@ aside[data-tab="sw"] #sec-vis, aside[data-tab="caps"] #sec-vis, aside[data-tab="
     </section>
     <section data-tab="sw">
       <h2>キースイッチ <small id="sw-sub">Choc V2</small></h2>
-      <div class="opt" data-only="remix"><span>親指キー</span><div class="seg" role="group" aria-label="親指キーのスイッチ"><button data-swset="thumbs" data-type="mx">上げる（MX）</button><button data-swset="thumbs" data-type="wizard">下げる（Choc V2）</button></div></div>
-      <div class="opt" data-only="remix"><span>アローキー</span><div class="seg" role="group" aria-label="アローキーのスイッチ"><button data-swset="arrows" data-type="mx">上げる（MX）</button><button data-swset="arrows" data-type="wizard">下げる（Choc V2）</button></div></div>
-      <p class="note" data-only="remix">上げる（MX）を選ぶと、3mm プレートにパッチプレート（親指用 1.25u×3 を 2 枚、アローキー用を 1 枚）をはめます。3mm プレートと同じ材料・色で、パーツ一覧にも入ります。</p>
+      <div class="opt wide" data-only="remix"><span>プレートの重ね順</span><div class="seg" role="group" aria-label="プレートの重ね順"><button data-stack="choc">上 3mm＋下 2mm（Choc V2 併用）</button><button data-stack="mx">上 2mm＋下 3mm（全キー MX）</button></div></div>
+      <div class="opt wide" data-only="remix" data-choc-only><span>親指キー</span><div class="seg" role="group" aria-label="親指キーのスイッチ"><button data-swset="thumbs" data-type="wizard">パッチ無（Choc V2）</button><button data-swset="thumbs" data-type="mx">パッチ有（MX）</button></div></div>
+      <div class="opt wide" data-only="remix" data-choc-only><span>アローキー</span><div class="seg" role="group" aria-label="アローキーのスイッチ"><button data-swset="arrows" data-type="wizard">パッチ無（Choc V2）</button><button data-swset="arrows" data-type="mx">パッチ有（MX）</button></div></div>
+      <p class="note" data-only="remix" data-choc-only>パッチ有（MX）を選ぶと、3mm プレートの空いた位置にパッチプレート（親指用・アローキー用 1 セット）をはめます。</p>
+      <p class="note" data-only="remix" data-choc-only>上 3mm＋下 2mm の重ね順では、パッチプレートで親指キー・アローキーの MX⇔Choc V2 の切替を容易に行えます。</p>
+      <p class="note" data-only="remix" data-mx-only>上 2mm＋下 3mm の重ね順では Choc V2 は使えず、すべてのキーが MX になります。親指キー・アローキーを Choc V2 に変更するには、一度すべてのキースイッチを外し、プレートの順序を入れ替える必要があります。</p>
       <div class="row"><span>ハウジング</span><div class="chips" data-for="swTop"></div><div class="chipname" id="n-swTop"></div></div>
       <div class="row"><span>ステム</span><div class="chips" data-for="swStem"></div><div class="chipname" id="n-swStem"></div></div>
       <p class="note" id="sw-note"></p>
@@ -1514,11 +1520,12 @@ const finKey = (type, gloss) => (type === 'raw' ? 'raw' : type + (gloss === 'mat
 const finType = (k) => (k === 'raw' ? 'raw' : k.startsWith('powder') ? 'powder' : 'ano');
 const finGloss = (k) => (k.endsWith('Matte') ? 'matte' : 'glossy');
 const state = {
-  variant: 'lofi', explode: 0, pcbAdj: 0,
-  color: { deco: '#f5c107', plate: '#15191d', plate3: '#15191d', bottom: '#15191d', swTop: '#003a55', swBottom: '#003a55', swStem: '#003a55' },
-  finish: { deco: 'powderGloss', plate: 'powderMatte', plate3: 'powderMatte', bottom: 'powderMatte', swTop: 'plastic', swBottom: 'plastic', swStem: 'plastic' },
-  swset: { arrows: 'mx', thumbs: 'mx' },
-  top: { L: 'keys', R: 'keys' }, enc: 'X1', encTouched: false, mcu: 'ct25', mcuTouched: false, mcuType: 'ble', mcuChip: 'avr',
+  variant: 'remix', explode: 0, pcbAdj: 0,
+  color: { deco: '#758788', plate: '#f5c107', plate3: '#15191d', bottom: '#15191d', swTop: '#003a55', swBottom: '#003a55', swStem: '#003a55' },
+  finish: { deco: 'powderMatte', plate: 'powderGloss', plate3: 'powderMatte', bottom: 'powderMatte', swTop: 'plastic', swBottom: 'plastic', swStem: 'plastic' },
+  swset: { arrows: 'wizard', thumbs: 'wizard' },
+  stack: 'choc', // Re-Mix plate order: 'choc' = 3 mm top + 2 mm bottom (Choc V2 allowed on thumbs/arrows), 'mx' = 2 mm top + 3 mm bottom (all MX)
+  top: { L: 'keys', R: 'keys' }, enc: 'S2', encTouched: false, mcu: 'ct60', mcuTouched: false, mcuType: 'ble', mcuChip: 'avr',
   glow: { on: false, color: '#7aa2f7', dim: false },
 };
 const $ = (id) => document.getElementById(id);
@@ -1689,6 +1696,7 @@ function pcbMaterial(entry, g) {
 // which switch type a key uses
 function swType(sw) {
   if (state.variant === 'lofi') return 'wizard';
+  if (state.stack === 'mx') return 'mx';
   if (ARROWS.includes(sw)) return state.swset.arrows;
   if (THUMBS.includes(sw)) return state.swset.thumbs;
   return 'mx';
@@ -2333,7 +2341,7 @@ function updatePatchPlates(gP3) {
   if (!patchPlates) { if (!caps.length) return; buildPatchPlates(); }
   if (!gP3.boundingBox) gP3.computeBoundingBox();
   const z = gP3.boundingBox.min.z;
-  for (const k of ['thumbs', 'arrows']) for (const m of patchPlates[k]) { m.position.z = z; m.visible = state.variant === 'remix' && state.swset[k] === 'mx'; }
+  for (const k of ['thumbs', 'arrows']) for (const m of patchPlates[k]) { m.position.z = z; m.visible = state.variant === 'remix' && state.stack === 'choc' && state.swset[k] === 'mx'; }
 }
 // ------------------------------------------------------------------ rubber bands around the four corner sections
 // Each band loops around the case from its end (X = ±177) to the notch slot (X = ±77.5): over the decoration top,
@@ -2572,8 +2580,10 @@ function updateLayout() {
   const dz = topZ(gP3) - MX_PLATE + state.pcbAdj;
   const s = state.explode * 30;
   pcbG.position.z = dz + s;
-  caseMesh.plate.position.z = 2 * s;
-  caseMesh.plate3.position.z = 2.5 * s;
+  // Re-Mix 'mx' stack: the 3 mm plate goes under (z 0..3, its thumb/arrow windows stay open) and the 2 mm plate on top (z 3..5) holds the switches; the total stays 5 mm, so the PCB height is unchanged.
+  const mxStack = remix && state.stack === 'mx';
+  caseMesh.plate.position.z = mxStack ? 3 + 2.5 * s : 2 * s;
+  caseMesh.plate3.position.z = mxStack ? -2 + 2 * s : 2.5 * s;
   capsG.position.z = dz + 3.6 * s;
   caseMesh.deco.position.z = 4.8 * s;
   updateBands(topZ(gD));
@@ -2591,6 +2601,7 @@ function updateLayout() {
   const rows = [['デコレーション 上面', fmt(decoTop)], ['ボトム 壁の上端', fmt(wallTop)], [remix ? 'プレート 上面（2mm＋3mm）' : 'プレート 上面', fmt(plateTop)],
     ['デコレーション下面 − プレート上面', `<span class="pill ${decoPlateGap >= 0 ? 'ok' : 'warn'}">${fmt(decoPlateGap)}</span>`], ['PCB 下面', fmt(dz)]];
   if (types.has('wizard')) rows.push(['Choc V2のツバ下面 − 2mmプレート上面', sgn(dz + WIZ_FLANGE - topZ(gP2))]);
+  if (remix) rows.push(['プレートの重ね順', mxStack ? '上 2mm＋下 3mm' : '上 3mm＋下 2mm']);
   for (const t of ['mx', 'wizard']) {
     if (!types.has(t)) continue;
     const capBottom = dz + capZ + (t === 'mx' ? MX_LIFT : 0);
@@ -2629,6 +2640,9 @@ function syncUI() {
   const remix = state.variant === 'remix';
   setSeg('#v-lofi, #v-remix', (b) => (b.id === 'v-remix') === remix);
   document.querySelectorAll('[data-only="remix"]').forEach((el) => (el.hidden = !remix));
+  document.querySelectorAll('[data-choc-only]').forEach((el) => (el.hidden = !remix || state.stack === 'mx'));
+  document.querySelectorAll('[data-mx-only]').forEach((el) => (el.hidden = !remix || state.stack !== 'mx'));
+  setSeg('[data-stack]', (b) => b.dataset.stack === state.stack);
   $('l-plate').textContent = remix ? 'プレート 2mm' : 'プレート';
   setSeg('[data-swset]', (b) => state.swset[b.dataset.swset] === b.dataset.type);
   setSeg('[data-top]', (b) => state.top[b.dataset.top] === b.dataset.val);
@@ -2647,7 +2661,7 @@ function syncUI() {
   $('mcuchip-row').hidden = state.mcuType !== 'wired';
   const wired = state.mcuType === 'wired';
   document.querySelectorAll('[data-top][data-val="battery"]').forEach((b) => { b.disabled = wired; b.title = wired ? '有線では電池を使いません' : ''; });
-  $('sw-sub').textContent = remix ? 'MX（親指キー／アローキーはChoc V2も可）' : 'Choc V2';
+  $('sw-sub').textContent = remix ? (state.stack === 'mx' ? 'MX（全キー）' : 'MX（親指キー／アローキーはChoc V2も可）') : 'Choc V2';
   $('sw-note').textContent = remix ? 'MXは外形寸法（Cherry MX）から作った簡易モデルです。Choc V2はPCBのSTEPのものです。色はどちらにも共通で反映されます。' : '';
 }
 function setVariant(v) {
@@ -2657,6 +2671,7 @@ function setVariant(v) {
   syncUI(); refreshInstances(); updateLayout(); }
 $('v-lofi').onclick = () => setVariant('lofi');
 $('v-remix').onclick = () => setVariant('remix');
+document.querySelectorAll('[data-stack]').forEach((b) => (b.onclick = () => { state.stack = b.dataset.stack; syncUI(); refreshInstances(); updateLayout(); }));
 document.querySelectorAll('[data-swset]').forEach((b) => (b.onclick = () => { state.swset[b.dataset.swset] = b.dataset.type; syncUI(); refreshInstances(); updateLayout(); }));
 document.querySelectorAll('[data-top]').forEach((b) => (b.onclick = () => { state.top[b.dataset.top] = b.dataset.val; syncUI(); refreshInstances(); updateLayout(); }));
 document.querySelectorAll('[data-enc]').forEach((b) => (b.onclick = () => { state.enc = b.dataset.enc; state.encTouched = true; syncUI(); refreshInstances(); updateLayout(); }));
@@ -3097,8 +3112,8 @@ function bomGroups() {
   ];
   if (remix) caseRows.push(['プレート 3mm', nameOf('plate3'), 1, 'case-plate-3mm']);
   // MX on the thumb / arrow keys of Re-Mix: inserts for the 3 mm plate windows, same stock as the 3 mm plate
-  if (remix && state.swset.thumbs === 'mx') caseRows.push(['パッチプレート 1.25u×3（親指・MX用）', `3mm・${nameOf('plate3')}`, 2, 'case-patchplate-thumb']);
-  if (remix && state.swset.arrows === 'mx') caseRows.push(['パッチプレート アローキー（MX用）', `3mm・${nameOf('plate3')}`, 1, 'case-patchplate-arrow']);
+  if (remix && state.stack === 'choc' && state.swset.thumbs === 'mx') caseRows.push(['パッチプレート 1.25u×3（親指・MX用）', `3mm・${nameOf('plate3')}`, 2, 'case-patchplate-thumb']);
+  if (remix && state.stack === 'choc' && state.swset.arrows === 'mx') caseRows.push(['パッチプレート アローキー（MX用）', `3mm・${nameOf('plate3')}`, 1, 'case-patchplate-arrow']);
   caseRows.push(['デコレーション', `${V}・${nameOf('deco')}` + (state.enc === 'none' ? '・エンコーダ穴なし' : ''), 1, `case-deco-${state.variant}` + (state.enc === 'none' ? '-nc' : '')]);
   const bands = new Map();
   for (const b of Object.values(bandState)) if (b.on) { const k = `${b.w}|${bandName(b.color)}`; bands.set(k, (bands.get(k) || 0) + 1); }
@@ -3628,8 +3643,16 @@ const I18N_DICT = {
   "：": ": ",
   "（": " (",
   "）": ")",
-  "上げる（MX）を選ぶと、3mmプレートにパッチプレート（親指用1.25u×3を2枚、アローキー用を1枚）をはめます。3mmプレートと同じ材料・色で、パーツ一覧にも入ります。": "With Raise (MX), patch plates are fitted to the 3 mm plate (two 1.25u×3 thumb pieces and one arrow piece). They use the same stock and colour as the 3 mm plate and are added to the parts list.",
+  "パッチ有（MX）を選ぶと、3mm プレートの空いた位置にパッチプレート（親指用・アローキー用 1 セット）をはめます。": "With Patch (MX), patch plates (one set for the thumb and arrow keys) are fitted into the open positions of the 3 mm plate.",
   "パッチプレート 1.25u×3（親指・MX用）": "Patch plate 1.25u×3 (thumbs, for MX)",
+  "プレートの重ね順": "Plate stack order",
+  "上 2mm＋下 3mm（全キー MX）": "2 mm top + 3 mm bottom (all MX)",
+  "上 3mm＋下 2mm（Choc V2 併用）": "3 mm top + 2 mm bottom (with Choc V2)",
+  "上 2mm＋下 3mm": "2 mm top + 3 mm bottom",
+  "上 3mm＋下 2mm": "3 mm top + 2 mm bottom",
+  "MX（全キー）": "MX (all keys)",
+  "上 2mm＋下 3mm の重ね順では Choc V2 は使えず、すべてのキーが MX になります。親指キー・アローキーを Choc V2 に変更するには、一度すべてのキースイッチを外し、プレートの順序を入れ替える必要があります。": "Choc V2 can no longer be used with the 2 mm top + 3 mm bottom stack order, and every key becomes MX. To change the thumb and arrow keys to Choc V2, remove all key switches once and swap the plate order.",
+  "上 3mm＋下 2mm の重ね順では、パッチプレートで親指キー・アローキーの MX⇔Choc V2 の切替を容易に行えます。": "With the 3 mm top + 2 mm bottom stack order, patch plates make it easy to switch the thumb and arrow keys between MX and Choc V2.",
   "パッチプレート アローキー（MX用）": "Patch plate, arrows (for MX)",
   "有線のマイコン": "Wired MCU",
   "Pro Micro互換 ATmega32U4 USB Type-C": "Pro Micro compatible ATmega32U4, USB Type-C",
@@ -3764,7 +3787,7 @@ const I18N_DICT = {
   'このキーを元に戻す': 'Reset this key', '（選んでください）': '(choose)',
   '閉じる': 'Close', 
   
-  'キースイッチ': 'Key switches', 'MX（親指キー／アローキーはChoc V2も可）': 'MX (thumb and arrow keys can be Choc V2)', 'アローキー': 'Arrow keys', '親指キー': 'Thumb keys', '上げる（MX）': 'Raise (MX)', '下げる（Choc V2）': 'Lower (Choc V2)',
+  'キースイッチ': 'Key switches', 'MX（親指キー／アローキーはChoc V2も可）': 'MX (thumb and arrow keys can be Choc V2)', 'アローキー': 'Arrow keys', '親指キー': 'Thumb keys', 'パッチ有（MX）': 'Patch (MX)', 'パッチ無（Choc V2）': 'No patch (Choc V2)',
   'アローキーのスイッチ': 'Arrow key switches', '親指キーのスイッチ': 'Thumb key switches', 'ステム': 'Stem',
   'MXは外形寸法（Cherry MX）から作った簡易モデルです。Choc V2はPCBのSTEPのものです。色はどちらにも共通で反映されます。': 'MX is a simple model built from Cherry MX outline dimensions; Choc V2 comes from the PCB STEP. Colours apply to both.',
   '部品の選択': 'Parts', '上部 左3キー': 'Top left 3 keys', '上部 右3キー': 'Top right 3 keys', '上部 左': 'Top left', '上部 右': 'Top right', '単4電池': 'AAA battery', 'エンコーダ': 'Encoder', 'RKJXT＋ノブ': 'RKJXT + knob', 'Alps RKJXT1F42001＋ノブ': 'Alps RKJXT1F42001 + knob', 'マイコンソケット': 'MCU socket', 'マイコンのソケット': 'MCU socket',

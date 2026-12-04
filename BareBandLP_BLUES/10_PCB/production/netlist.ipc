@@ -9,7 +9,7 @@ P  NNAMEM0001 Net-(LED1-DOUT)
 P  NNAMEM0002 Net-(LED2-DOUT)                                                   
 P  NNAMEM0003 Net-(LED3-DOUT)                                                   
 P  NNAMEM0004 unconnected-(LED4-DOUT-Pad2)                                      
-P  NNAMEM0005 unconnected-(S1-~-Pad3)                                           
+P  NNAMEM0005 unconnected-(S1-Pad3)                                             
 P  NNAMEM0006 unconnected-(U1-+4V3-Pad22)                                       
 P  NNAMEM0007 unconnected-(U1-BOOT-Pad23)                                       
 317+5V              VIA        MD0157PA00X+092895Y-069371X0315Y0000R000 S3      
