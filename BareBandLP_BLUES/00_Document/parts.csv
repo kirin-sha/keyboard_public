@@ -28,7 +28,7 @@ keycap-1.25u,市販品を購入,YUZU keycap,,https://yuzukeycaps.com/,77個,,1,,
 keycap-1.5u,市販品を購入,YUZU keycap,,https://yuzukeycaps.com/,77個,,1,,1uの行のセットに含まれます
 keycap-1.75u,市販品を購入,YUZU keycap,,https://yuzukeycaps.com/,77個,,1,,1uの行のセットに含まれます
 keycap-convex-1.25u,市販品を購入,YUZU keycap,,https://yuzukeycaps.com/,77個,,1,,1uの行のセットに含まれます
-pcb-bblp,PCBキット,キリン舎,,,,5000,1,,
+pcb-bblp,PCBキット,キリン舎,,,,7500,1,,
 mcu-bmp-boost,市販品を購入,遊舎工房,BLE Micro Pro BOOST,https://shop.yushakobo.jp/products/10737,1個,5000,2,,
 mcu-bmp-boost,市販品を購入,Booth,BLE Micro Pro BOOST,https://booth.pm/ja/items/1177319,1個,5000,1,,
 mcu-promicro-typec,市販品を購入,スイッチサイエンス,key micro（ABK-001）,https://www.switch-science.com/products/8914,1個,2880,2,2026/11/22,
@@ -46,14 +46,11 @@ conthrough-6.0-5p,市販品を購入,秋月電子,コンスルー 6.0mm 5ピン,
 conthrough-6.0-6p,市販品を購入,秋月電子,コンスルー 6.0mm 6ピン,https://akizukidenshi.com/catalog/g/g115596/,1個,190,1,,
 enc-ano,市販品を購入,スイッチサイエンス,Adafruit ANO（ADA-5001）,https://www.switch-science.com/products/9223,1個,1870,2,2026/11/22,
 enc-ano,市販品を購入,マルツ/Digikey,Adafruit ANO（5001）,https://www.digikey.jp/ja/products/detail/adafruit-industries-llc/5001/15277532,1個,1500,1,,
-enc-ano,オプション_Lo-Fiオプション,キリン舎,,,,,,,
 enc-rkjxt,市販品を購入,マルツ,RKJXT1F42001,https://www.marutsu.co.jp/pc/i/1527181/,1個,1815,1,2026/11/22,
 enc-rkjxt,市販品を購入,マルツ/Digikey,RKJXT1F42001,https://www.digikey.jp/ja/products/detail/alps-alpine/RKJXT1F42001/19529127,1個,1500,1,,
-enc-rkjxt,オプション_Re-Mixオプション,キリン舎,,,,,,,
 enc-rkjxt,市販品を購入,楽天,Alps RKJXT1F42001,https://hb.afl.rakuten.co.jp/ichiba/59e82f1b.87c21a40.59e82f1c.f43d21d4/_RTLink157856?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fprolabshop%2F63-4672-55%2F,1個,2699,,2026/11/24,送料込み
-knob-rkjxt,市販品を購入,Booth,RKJXT1F42001用ノブ,https://tarohayashi.booth.pm/items/7611316,1セット,520,1,,ノブ＋Cannonball LL用ステムを追加
-knob-rkjxt,市販品を購入,Booth,RKJXT1F42001用ノブ＋カバー,https://darakuneko.booth.pm/items/5074157,1セット,900,,,RKJXT1F42001用ノブ＋カバーの場合
-knob-rkjxt,,キリン舎,,,,,,,
+knob-rkjxt,市販品を購入,Booth,天窓ノブ24mm＋Cannonball LL用ステム / はやしたろうさん,https://tarohayashi.booth.pm/items/7611316,1セット,520,1,,ノブ＋Cannonball LL用ステムを追加
+knob-rkjxt,市販品を購入,Booth,RKJXT1F42001用ノブ(黒)（＋カバー） / 堕落猫さん,https://booth.pm/ja/items/5074157,1セット,900,,,RKJXT1F42001用ノブ＋カバーの場合
 switch-ss12sdp2,市販品を購入,マルツ,SS-12SDP2,https://www.marutsu.co.jp/pc/i/14846/,1個,114,1,2026/11/22,SS-12D00G3などの2.5mmピッチのスイッチも利用可能です
 switch-ss12sdp2,市販品を購入,秋月電子,SS-12SDP2,https://akizukidenshi.com/catalog/g/g115643/,1個,110,1,,SS-12D00G3などの2.5mmピッチのスイッチも利用可能です
 switch-ss12sdp2,オプション_無線オプション,キリン舎,SS-12SDP2,,,,,,
